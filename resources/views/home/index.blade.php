@@ -44,7 +44,7 @@
         </div>
 
         <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center mb-24 font-inter">
-            <div data-aos="fade-right" data-aos-duration="1000" class="text-center md:text-left">
+            <div data-aos="fade-top" data-aos-duration="1000" class="text-center md:text-left">
                 <h2 class="text-3xl font-bold mb-4 font-sans">Who We Are</h2>
                 <p class="mb-4 font-inter">A collective of architects, designers, and urban thinkers based in Jakarta,
                     working across
@@ -52,7 +52,7 @@
                 <p>We blend local context with global innovation to create spaces that are sustainable, inclusive, and
                     timeless.</p>
             </div>
-            <div data-aos="fade-left" data-aos-duration="1000">
+            <div data-aos="fade-top" data-aos-duration="1000">
                 <img src="{{ asset('/assets/img/home/home-banner-3.jpg') }}" alt="Our team" class="shadow-lg">
             </div>
         </div>
@@ -232,7 +232,7 @@
             <div>
                 <h2 class="text-3xl font-bold mb-6">Our Full-Service Approach</h2>
                 <ul class="space-y-4">
-                    <li class="flex flex-col mb-6" data-aos="fade-right" data-aos-duration="1000" data-aos-delay="100">
+                    <li class="flex flex-col mb-6" data-aos="fade-top" data-aos-duration="1000" data-aos-delay="100">
                         <div class="flex items-start">
                             <span class="text-black font-medium mr-3 mt-1">•</span>
                             <strong class="text-lg">Concept Design</strong>
@@ -243,7 +243,7 @@
                         </p>
                     </li>
 
-                    <li class="flex flex-col mb-6" data-aos="fade-right" data-aos-duration="1000" data-aos-delay="500">
+                    <li class="flex flex-col mb-6" data-aos="fade-top" data-aos-duration="1000" data-aos-delay="500">
                         <div class="flex items-start">
                             <span class="text-black font-medium mr-3 mt-1">•</span>
                             <strong class="text-lg">Technical Development</strong>
@@ -255,7 +255,7 @@
                         </p>
                     </li>
 
-                    <li class="flex flex-col mb-6" data-aos="fade-right" data-aos-duration="1000" data-aos-delay="1000">
+                    <li class="flex flex-col mb-6" data-aos="fade-top" data-aos-duration="1000" data-aos-delay="1000">
                         <div class="flex items-start">
                             <span class="text-black font-medium mr-3 mt-1">•</span>
                             <strong class="text-lg">Construction Oversight</strong>
@@ -266,7 +266,7 @@
                         </p>
                     </li>
 
-                    <li class="flex flex-col mb-6" data-aos="fade-right" data-aos-duration="1000" data-aos-delay="1500">
+                    <li class="flex flex-col mb-6" data-aos="fade-top" data-aos-duration="1000" data-aos-delay="1500">
                         <div class="flex items-start">
                             <span class="text-black font-medium mr-3 mt-1">•</span>
                             <strong class="text-lg">Post-Occupancy Evaluation</strong>
@@ -278,7 +278,7 @@
                     </li>
                 </ul>
             </div>
-            <div data-aos="fade-left" data-aos-duration="1000">
+            <div data-aos="fade-top" data-aos-duration="1000">
                 <div class="grid grid-cols-2 grid-rows-2 gap-4">
                     @php
                         $images = [
@@ -316,12 +316,12 @@
         style="background-image: url({{ asset('assets/img/home/home-banner-12.jpg') }})">
         <div class="absolute inset-0 bg-black opacity-60"></div>
         <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center brightness-100">
-            <div class="relative" data-aos="fade-right" data-aos-duration="1000">
+            <div class="relative" data-aos="fade-top" data-aos-duration="1000">
                 <img src="{{ asset('assets/img/home/home-banner-12.jpg') }}"
                     alt="Ikhwan Fathur Razi Ramdani, Lead Architect"
                     class="rounded-lg shadow-xl w-full object-cover aspect-square">
             </div>
-            <div data-aos="fade-left" data-aos-duration="1000">
+            <div data-aos="fade-top" data-aos-duration="1000">
                 <h2 class="text-3xl text-white font-bold mb-4">Ikhwan Fathur Razi Ramdani</h2>
                 <p class="text-gray-200 mb-2">Lead Architect & Founder</p>
 
@@ -536,39 +536,6 @@
             </div>
         </div>
     </section>
-
-    <!-- SCROLL INDICATOR (hidden on mobile) -->
-    <div class=" fixed right-12 top-80 transform -translate-y-1/2 flex flex-col gap-1 z-50">
-        @php
-            $theme = [
-                'architecture',
-                'About Us',
-                'Portfolio',
-                'Job Scope',
-                'Architect Profile',
-                'Designer',
-                'Contact Us',
-            ];
-        @endphp
-
-        @for ($i = 0; $i < count($theme); $i++)
-            @php
-                $sectionNumber = $i + 1;
-                $themeName = ucfirst($theme[$i]);
-            @endphp
-
-            <div class="scroll-indicator flex flex-row-reverse items-center gap-2 group cursor-pointer"
-                id="indicator-{{ $sectionNumber }}" data-section="{{ $sectionNumber }}">
-                <button id="indicator-btn-{{ $sectionNumber }}"
-                    class="w-2 h-2 sm:w-3 sm:h-3 border-2 border-gray-500 hover:bg-white cursor-pointer transition-colors"
-                    data-active-class="bg-white border-black" ...></button>
-                <span
-                    class="text-xs sm:text-base border-b-2 font-semibold mr-2 font-inter border-gray-400 text-gray-400 opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
-                    {{ $themeName }}
-                </span>
-            </div>
-        @endfor
-    </div>
     <dialog id="teamModal" class="p-0 shadow-xl phone:left-50 sm:left-85 top-120 md:left-110">
         <div class="relative">
             <img id="modalImage" src="" alt="" class="w-full h-56 object-cover">

@@ -1,0 +1,587 @@
+@extends('layouts.app')
+
+@section('main_content')
+    <section class="overflow-x-hidden" id="section-1">
+        <div class="relative overflow-hidden" data-hamburger-color="white">
+            <a href="#">
+                <img src="{{ asset('assets/img/home/main-banner.jpg') }}" alt=""
+                    class="w-full h-full aspect-auto object-cover transform transition-transform animate-zoom-in absolute inset-0 -z-10">
+                <div class="w-full h-200 flex flex-col justify-center text-center items-center px-4 sm:px-6 md:px-10">
+                    <div class="heading-main-banner transform transition-transform animate-zoom-out gap-2">
+                        <h1
+                            class="text-4xl sm:text-5xl md:text-6xl uppercase text-white font-normal tracking-normal text-shadow-[2px_2px_4px_rgba(0,0,0,0.5)]">
+                            DESIGN FOR A</h1>
+                        <h1
+                            class="text-4xl sm:text-5xl md:text-6xl uppercase text-white font-normal tracking-normal text-shadow-[2px_2px_4px_rgba(0,0,0,0.5)]">
+                            CHANGING THE WORLD</h1>
+                    </div>
+                    <div class="group text-center my-6 animate-fade-in opacity-0 tracking-widest">
+                        <a href="#"
+                            class="px-4 py-2 font-medium bg-black/70 bg-opacity-75 backdrop-blur-sm hover:bg-white/80 bg-white-80 text-white group-hover:text-black transition-all">
+                            GET IN TOUCH
+                        </a>
+                    </div>
+                    <div class="desc-main-banner hidden md:block animate-fade-in opacity-0">
+                        <p
+                            class="text-xs sm:text-sm tracking-widest font-inter text-white text-shadow-[2px_2px_4px_rgba(0,0,0,0.5)]">
+                            We make architecture,
+                            interiors, urbanism, and research</p>
+                        <p
+                            class="text-xs sm:text-sm tracking-widest font-inter text-white text-shadow-[2px_2px_4px_rgba(0,0,0,0.5)]">
+                            that is innovative, social, green, realistic, and
+                            remarkable.</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </section>
+    <section id="section-2" class="py-15 px-6 bg-white font-sans" data-hamburger-color="black">
+        <div class="text-center mb-16">
+            <h1 class="text-4xl md:text-5xl font-medium mb-6">Design with purpose, built for people.</h1>
+            <p class="text-gray-600 leading-relaxed font-inter">
+                We believe architecture shapes lives. Since 2010, we’ve created spaces that inspire, connect, and endure.
+            </p>
+        </div>
+
+        <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center mb-24 font-inter">
+            <div data-aos="fade-right" data-aos-duration="1000" class="text-center md:text-left">
+                <h2 class="text-3xl font-bold mb-4 font-sans">Who We Are</h2>
+                <p class="mb-4 font-inter">A collective of architects, designers, and urban thinkers based in Jakarta,
+                    working across
+                    Indonesia and Southeast Asia.</p>
+                <p>We blend local context with global innovation to create spaces that are sustainable, inclusive, and
+                    timeless.</p>
+            </div>
+            <div data-aos="fade-left" data-aos-duration="1000">
+                <img src="{{ asset('/assets/img/home/home-banner-3.jpg') }}" alt="Our team" class="shadow-lg">
+            </div>
+        </div>
+        <div class="max-w-6xl mx-auto font-inter">
+            <h2 class="text-4xl font-bold text-center mb-7">Our Approach</h2>
+            <!-- RESPONSIVE DESIGN -->
+            @php
+                $approachItems = [
+                    [
+                        'num' => 1,
+                        'title' => 'Research-Driven',
+                        'desc' =>
+                            'Every project begins with deep context analysis—cultural, environmental, and social.',
+                    ],
+                    [
+                        'num' => 2,
+                        'title' => 'Sustainable by Default',
+                        'desc' => 'We prioritize low-carbon materials, passive design, and long-term adaptability.',
+                    ],
+                    [
+                        'num' => 3,
+                        'title' => 'Human-Centered',
+                        'desc' => 'Spaces are for people. We co-design with communities to ensure real impact.',
+                    ],
+                ];
+            @endphp
+
+            <div class="md:hidden px-4 pb-6">
+                <div class="flex overflow-x-auto scroll-smooth hide-scrollbar"
+                    style="scroll-snap-type: x mandatory; scroll-padding-left: calc(50% - 42.5vw);">
+                    @foreach ($approachItems as $item)
+                        <div class="snap-center shrink-0 w-[85vw] flex justify-center px-2"
+                            style="scroll-snap-align: center">
+                            <div class="text-center p-6 max-w-md">
+                                <div
+                                    class="w-16 h-16 bg-black rounded-full flex items-center justify-center mx-auto mb-4 text-white">
+                                    {{ $item['num'] }}
+                                </div>
+                                <h3 class="text-xl font-medium mb-2">{{ $item['title'] }}</h3>
+                                <p class="text-gray-600">{{ $item['desc'] }}</p>
+                            </div>
+                        </div>
+                    @endforeach
+                </div>
+            </div>
+            <!-- END -->
+            <div class="hidden md:grid md:grid-cols-3 gap-8 px-4">
+                @foreach ($approachItems as $item)
+                    <div class="text-center p-6" data-aos="zoom-in">
+                        <div
+                            class="w-16 h-16 bg-black rounded-full flex items-center justify-center mx-auto mb-4 text-white">
+                            {{ $item['num'] }}
+                        </div>
+                        <h3 class="text-xl font-medium mb-2">{{ $item['title'] }}</h3>
+                        <p class="text-gray-600">{{ $item['desc'] }}</p>
+                    </div>
+                @endforeach
+            </div>
+        </div>
+
+        <div class="max-w-4xl my-10 mx-auto grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+            <div>
+                <div class="text-3xl font-bold text-black count">47</div>
+                <div class="text-gray-600">Countries</div>
+            </div>
+            <div>
+                <div class="text-3xl font-bold text-black count">120+</div>
+                <div class="text-gray-600">Projects</div>
+            </div>
+            <div>
+                <div class="text-3xl font-bold text-black count">14</div>
+                <div class="text-gray-600">Awards</div>
+            </div>
+            <div>
+                <div class="text-3xl font-bold text-black count">2010</div>
+                <div class="text-gray-600">Founded</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="section-3" class="py-20 px-6 relative" data-hamburger-color="white"
+        style="background-image: url({{ asset('assets/img/home/home-banner-2.jpg') }})">
+        <div class="absolute inset-0 bg-black opacity-60"></div>
+        <div class="max-w-6xl mx-auto brightness-100">
+            <h2 class="text-5xl text-white font-medium text-center mb-20">Selected Works</h2>
+            @php
+                $portfolioItems = [
+                    [
+                        'image' => 'assets/img/home/main-banner.jpg',
+                        'title' => 'Villa Oasis',
+                        'category' => 'Residential',
+                    ],
+                    [
+                        'image' => 'assets/img/home/home-banner-4.jpg',
+                        'title' => 'Urban Hub Jakarta',
+                        'category' => 'Urbanism',
+                    ],
+                    [
+                        'image' => 'assets/img/home/home-banner-5.jpg',
+                        'title' => 'Green Office Tower',
+                        'category' => 'Commercial',
+                    ],
+                    [
+                        'image' => 'assets/img/home/home-banner-6.jpg',
+                        'title' => 'Co-Working Space',
+                        'category' => 'Interior',
+                    ],
+                    [
+                        'image' => 'assets/img/home/home-banner-7.jpg',
+                        'title' => 'Cultural Pavilion',
+                        'category' => 'Public',
+                    ],
+                    [
+                        'image' => 'assets/img/home/home-banner-8.jpg',
+                        'title' => 'Mountain Retreat',
+                        'category' => 'Residential',
+                    ],
+                ];
+            @endphp
+            <!-- RESPONSIVE DESIGN -->
+            <div
+                class="md:hidden overflow-x-auto overflow-y-hidden whitespace-nowrap scroll-smooth scrollbar-hide pb-4 px-4">
+                @foreach ($portfolioItems as $item)
+                    <a href="#" class="group inline-block w-[85vw] mr-4 shrink-0" data-aos="flip-left"
+                        data-aos-easing="ease-out-cubic" data-aos-duration="1000">
+                        <div class="relative overflow-hidden aspect-2/1 rounded-lg">
+                            <img src="{{ asset($item['image']) }}" alt="{{ $item['title'] }}"
+                                class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-linear-to-t from-black/40 to-transparent"></div>
+                            <div class="absolute inset-0 flex items-end p-6">
+                                <div class="text-white text-shadow-lg/70">
+                                    <h3 class="text-xl font-medium">{{ $item['title'] }}</h3>
+                                    <p class="text-sm opacity-90">{{ $item['category'] }}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                @endforeach
+            </div>
+            <div class="hidden md:grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                @foreach ($portfolioItems as $item)
+                    <a href="#" class="group block" data-aos="flip-left" data-aos-easing="ease-out-cubic"
+                        data-aos-duration="1000">
+                        <div class="relative overflow-hidden aspect-2/1">
+                            <img src="{{ asset($item['image']) }}" alt="{{ $item['title'] }}"
+                                class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                            <div
+                                class="absolute inset-0 bg-linear-to-t from-black/40 to-transparent 
+                    transition-all duration-300 
+                    group-hover:opacity-0">
+                            </div>
+                            <div
+                                class="absolute inset-0 flex items-end p-6 opacity-0 group-hover:opacity-100 transition-all">
+                                <div class="text-white text-shadow-lg/70">
+                                    <h3 class="text-xl font-medium">{{ $item['title'] }}</h3>
+                                    <p class="text-sm opacity-90">{{ $item['category'] }}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                @endforeach
+            </div>
+            <div class="text-center mt-15 tracking-widest flex justify-center">
+                <a href="#"
+                    class="px-4 flex gap-2 max-w-fit items-center py-2 font-medium bg-black/70 bg-opacity-75 backdrop-blur-sm hover:bg-white/80 bg-white-80 text-white hover:text-black transition-all duration-300">
+                    <h1>VIEW ALL PROJECTS</h1>
+                    <img src="{{ asset('assets/icon/home-icon/arrow-right-light.svg') }}" alt=""
+                        class="w-4 sm:w-6">
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="section-4" class="py-30 px-6 bg-gray-50" data-hamburger-color="black">
+        <h2 class="text-5xl text-center font-medium text-black mb-35">What We Do</h2>
+        <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+            <div>
+                <h2 class="text-3xl font-bold mb-6">Our Full-Service Approach</h2>
+                <ul class="space-y-4">
+                    <li class="flex flex-col mb-6" data-aos="fade-right" data-aos-duration="1000" data-aos-delay="100">
+                        <div class="flex items-start">
+                            <span class="text-black font-medium mr-3 mt-1">•</span>
+                            <strong class="text-lg">Concept Design</strong>
+                        </div>
+                        <p class="mt-1 text-gray-600 pl-6">
+                            We begin with deep listening and research to craft bold, context-sensitive concepts. Through
+                            sketches, mood boards, and 3D models, we turn your vision into tangible possibilities.
+                        </p>
+                    </li>
+
+                    <li class="flex flex-col mb-6" data-aos="fade-right" data-aos-duration="1000" data-aos-delay="500">
+                        <div class="flex items-start">
+                            <span class="text-black font-medium mr-3 mt-1">•</span>
+                            <strong class="text-lg">Technical Development</strong>
+                        </div>
+                        <p class="mt-1 text-gray-600 pl-6">
+                            Every detail matters. We produce precise construction drawings, specifications, and
+                            documentation—ensuring your project meets regulatory standards while staying true to the design
+                            intent.
+                        </p>
+                    </li>
+
+                    <li class="flex flex-col mb-6" data-aos="fade-right" data-aos-duration="1000" data-aos-delay="1000">
+                        <div class="flex items-start">
+                            <span class="text-black font-medium mr-3 mt-1">•</span>
+                            <strong class="text-lg">Construction Oversight</strong>
+                        </div>
+                        <p class="mt-1 text-gray-600 pl-6">
+                            We partner with builders to protect your design during construction. Through regular site visits
+                            and quality checks, we ensure materials, finishes, and execution align with the vision.
+                        </p>
+                    </li>
+
+                    <li class="flex flex-col mb-6" data-aos="fade-right" data-aos-duration="1000" data-aos-delay="1500">
+                        <div class="flex items-start">
+                            <span class="text-black font-medium mr-3 mt-1">•</span>
+                            <strong class="text-lg">Post-Occupancy Evaluation</strong>
+                        </div>
+                        <p class="mt-1 text-gray-600 pl-6">
+                            Our commitment doesn’t end at handover. We gather user feedback and performance data to refine
+                            future projects—and help you get the most out of your new space.
+                        </p>
+                    </li>
+                </ul>
+            </div>
+            <div data-aos="fade-left" data-aos-duration="1000">
+                <div class="grid grid-cols-2 grid-rows-2 gap-4">
+                    @php
+                        $images = [
+                            'home-banner-9.jpg',
+                            'home-banner-10.jpg',
+                            'home-banner-11.jpg',
+                            'home-banner-12.jpg',
+                        ];
+                        $labels = ['Concept Design', 'Technical Dev', 'Construction', 'Evaluation'];
+                    @endphp
+
+                    @foreach ($images as $img)
+                        <div class="relative overflow-hidden shadow-lg aspect-3/3 group">
+                            <img src="{{ asset('/assets/img/home/' . $img) }}" alt=""
+                                class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
+                            <div
+                                class="absolute top-3 left-3 bg-white/90 text-black text-xs font-medium px-2 py-1 rounded">
+                                {{ $labels[$loop->index] }}
+                            </div>
+                        </div>
+                    @endforeach
+
+                </div>
+            </div>
+        </div>
+        <div class="flex justify-center">
+            <a href="#"
+                class="px-4 mt-10 flex gap-2 max-w-fit items-center py-2 font-medium bg-black/80 bg-opacity-75 backdrop-blur-sm hover:bg-black text-white/80 hover:text-white transition-all duration-300">
+                <h1>VIEW FULL SERVICE LIST</h1>
+                <img src="{{ asset('assets/icon/home-icon/arrow-right-light.svg') }}" alt="" class="w-4 sm:w-6">
+            </a>
+        </div>
+    </section>
+    <section id="section-5" class="py-30 px-6 bg-white relative"
+        style="background-image: url({{ asset('assets/img/home/home-banner-12.jpg') }})">
+        <div class="absolute inset-0 bg-black opacity-60"></div>
+        <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center brightness-100">
+            <div class="relative" data-aos="fade-right" data-aos-duration="1000">
+                <img src="{{ asset('assets/img/home/home-banner-12.jpg') }}"
+                    alt="Ikhwan Fathur Razi Ramdani, Lead Architect"
+                    class="rounded-lg shadow-xl w-full object-cover aspect-square">
+            </div>
+            <div data-aos="fade-left" data-aos-duration="1000">
+                <h2 class="text-3xl text-white font-bold mb-4">Ikhwan Fathur Razi Ramdani</h2>
+                <p class="text-gray-200 mb-2">Lead Architect & Founder</p>
+
+                <p class="mb-4 text-gray-400">
+                    With over 8 years of experience across Southeast Asia, I design spaces that balance innovation,
+                    sustainability, and cultural context. My work has been recognized for its social impact and climate
+                    resilience.
+                </p>
+
+                <p class="mb-6 text-gray-400">
+                    I believe architecture should serve people first — creating environments that inspire community,
+                    well-being, and joy.
+                </p>
+
+                <!-- Optional: credentials or highlights -->
+                <div class="flex flex-wrap gap-2 mb-6">
+                    <span class="bg-gray-100 px-3 py-1 rounded-full text-sm">Garuda Certified</span>
+                    <span class="bg-gray-100 px-3 py-1 rounded-full text-sm">Hon. Mention, Sosro Entrep.</span>
+                    <span class="bg-gray-100 px-3 py-1 rounded-full text-sm">SMK Plus YSB Alumnus</span>
+                </div>
+
+                <a href="/about"
+                    class="inline-flex items-center text-white font-medium border-b border-white hover:opacity-70">
+                    Read Full Story →
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="section-6" class="py-30 px-6 bg-white">
+        @php
+            $team = [
+                [
+                    'name' => 'Ikhwan Fathur Razi Ramdani',
+                    'role' => 'Lead Architect & Founder',
+                    'bio' =>
+                        'With over 8 years of experience across Southeast Asia, I design spaces that balance innovation, sustainability, and cultural context. My work has been recognized for its social impact and climate resilience.',
+                    'image' => 'assets/img/home/home-banner-2.jpg',
+                    'credentials' => ['Garuda Certified', 'Hon. Mention, Sosro Entrep.', 'SMK Plus YSB Alumnus'],
+                ],
+                [
+                    'name' => 'Rina Wulandari',
+                    'role' => 'Senior Interior Designer',
+                    'bio' =>
+                        'Passionate about creating functional, beautiful interiors that enhance well-being. Specializes in hospitality and residential design.',
+                    'image' => 'assets/img/home/home-banner-3.jpg',
+                    'credentials' => ['Interior Design Diploma', '2023 Design Award Winner'],
+                ],
+                [
+                    'name' => 'Dika Pratama',
+                    'role' => 'Urban Planner',
+                    'bio' =>
+                        'Focuses on sustainable city strategies and public space activation. Believes great cities are built from the ground up — literally and socially.',
+                    'image' => 'assets/img/home/home-banner-4.jpg',
+                    'credentials' => ['MSc Urban Planning', 'Community Engagement Specialist'],
+                ],
+                [
+                    'name' => 'Dika Pratama',
+                    'role' => 'Urban Planner',
+                    'bio' =>
+                        'Focuses on sustainable city strategies and public space activation. Believes great cities are built from the ground up — literally and socially.',
+                    'image' => 'assets/img/home/home-banner-5.jpg',
+                    'credentials' => ['MSc Urban Planning', 'Community Engagement Specialist'],
+                ],
+                [
+                    'name' => 'Dika Pratama',
+                    'role' => 'Urban Planner',
+                    'bio' =>
+                        'Focuses on sustainable city strategies and public space activation. Believes great cities are built from the ground up — literally and socially.',
+                    'image' => 'assets/img/home/home-banner-6.jpg',
+                    'credentials' => ['MSc Urban Planning', 'Community Engagement Specialist'],
+                ],
+                [
+                    'name' => 'Dika Pratama',
+                    'role' => 'Urban Planner',
+                    'bio' =>
+                        'Focuses on sustainable city strategies and public space activation. Believes great cities are built from the ground up — literally and socially.',
+                    'image' => 'assets/img/home/home-banner-7.jpg',
+                    'credentials' => ['MSc Urban Planning', 'Community Engagement Specialist'],
+                ],
+                [
+                    'name' => 'Dika Pratama',
+                    'role' => 'Urban Planner',
+                    'bio' =>
+                        'Focuses on sustainable city strategies and public space activation. Believes great cities are built from the ground up — literally and socially.',
+                    'image' => 'assets/img/home/home-banner-8.jpg',
+                    'credentials' => ['MSc Urban Planning', 'Community Engagement Specialist'],
+                ],
+                [
+                    'name' => 'Dika Pratama',
+                    'role' => 'Urban Planner',
+                    'bio' =>
+                        'Focuses on sustainable city strategies and public space activation. Believes great cities are built from the ground up — literally and socially.',
+                    'image' => 'assets/img/home/home-banner-9.jpg',
+                    'credentials' => ['MSc Urban Planning', 'Community Engagement Specialist'],
+                ],
+            ];
+        @endphp
+
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl font-medium text-center mb-10">Our Design Team</h2>
+            <p class="text-gray-600 text-center max-w-2xl mx-auto mb-16">
+                Meet the passionate architects, designers, and thinkers behind our work—driving innovation, sustainability,
+                and human-centered design across every project.
+            </p>
+            <!-- RESPONSIVE DESIGN -->
+            <div
+                class="md:hidden overflow-x-auto overflow-y-hidden whitespace-nowrap scroll-smooth scrollbar-hide pb-4 px-4">
+                @foreach ($team as $index => $member)
+                    <div class="group cursor-pointer team-card group inline-block w-[85vw] mr-4 shrink-0"
+                        data-member-index="{{ $index }}">
+                        <div class="relative overflow-hidden shadow-lg aspect-square">
+                            <img src="{{ asset($member['image']) }}" alt="{{ $member['name'] }}"
+                                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                            <div
+                                class="absolute inset-0 bg-black/0 group-hover:bg-black/40 transition-opacity flex items-end p-4">
+                                <div class="text-white">
+                                    <h3 class="text-xl font-medium">{{ $member['name'] }}</h3>
+                                    <p class="text-sm opacity-90">{{ $member['role'] }}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                @endforeach
+            </div>
+            <!-- END -->
+            <div class="hidden md:grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                @foreach ($team as $index => $member)
+                    <div class="group cursor-pointer team-card" data-member-index="{{ $index }}">
+                        <div class="relative overflow-hidden shadow-lg aspect-square" data-aos="zoom-in"
+                            data-aos-duration="500">
+                            <img src="{{ asset($member['image']) }}" alt="{{ $member['name'] }}"
+                                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                            <div
+                                class="absolute inset-0 bg-black/0 group-hover:bg-black/40 transition-opacity flex items-end p-4">
+                                <div class="text-white">
+                                    <h3 class="text-xl font-medium">{{ $member['name'] }}</h3>
+                                    <p class="text-sm opacity-90">{{ $member['role'] }}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                @endforeach
+            </div>
+            <div id="team-data" class="hidden" data-team="{{ json_encode($team) }}"></div>
+        </div>
+    </section>
+
+    <section id="section-7" class="relative text-white py-10 px-10 lg:px-20 md:h-screen flex flex-col justify-center"
+        style="background-image: url({{ asset('assets/img/home/home-banner-7.jpg') }})">
+        <div class="absolute inset-0 bg-black opacity-60"></div>
+        <div class="max-w-6xl mx-auto brightness-100">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-medium mb-4">Let’s Build Something Remarkable</h2>
+                <p class="text-gray-300 max-w-2xl mx-auto">
+                    Have a project in mind? We’d love to hear about it. Reach out for collaborations, inquiries, or just to
+                    say hello.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12">
+                <div>
+                    <h3 class="text-xl font-bold mb-6">Get in Touch</h3>
+
+                    <div class="space-y-4 mb-8">
+                        <div class="flex items-center gap-1">
+                            <i class="ph-light ph-envelope text-2xl"></i>
+                            <a href="mailto:hello@yourstudio.com" class="hover:underline">hello@yourstudio.com</a>
+                        </div>
+
+                        <div class="flex items-center gap-1">
+                            <i class="ph-light ph-phone text-2xl"></i>
+                            <a href="tel:+6283896300585" class="hover:underline">+62 838-9630-0585</a>
+                        </div>
+
+                        <div class="flex items-center gap-1">
+                            <i class="ph-light ph-map-pin text-2xl"></i>
+                            <span>Jln. Raya Pagerageung, Tasikmalaya, ST 12345</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-gray-50 p-4">
+                        <p class="text-sm text-gray-700">
+                            <strong>Response Time:</strong> We aim to reply within 24 business hours.
+                        </p>
+                    </div>
+                </div>
+
+                <div>
+                    <form action="#" method="POST" class="space-y-4">
+                        <div>
+                            <label for="name" class="block text-sm font-medium mb-1">Name</label>
+                            <input type="text" id="name" name="name" required
+                                class="w-full px-4 py-2 border border-gray-300 focus:ring-1 focus:ring-black focus:outline-none">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-medium mb-1">Email</label>
+                            <input type="email" id="email" name="email" required
+                                class="w-full px-4 py-2 border border-gray-300 focus:ring-1 focus:ring-black focus:outline-none">
+                        </div>
+                        <div>
+                            <label for="message" class="block text-sm font-medium mb-1">Message</label>
+                            <textarea id="message" name="message" rows="4" required
+                                class="w-full px-4 py-2 border border-gray-300 focus:ring-1 focus:ring-black focus:outline-none"></textarea>
+                        </div>
+                        <button type="submit"
+                            class="w-full bg-black text-white py-3 px-6 font-medium hover:bg-gray-800 transition-colors">
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SCROLL INDICATOR (hidden on mobile) -->
+    <div class=" fixed right-12 top-80 transform -translate-y-1/2 flex flex-col gap-1 z-50">
+        @php
+            $theme = [
+                'architecture',
+                'About Us',
+                'Portfolio',
+                'Job Scope',
+                'Architect Profile',
+                'Designer',
+                'Contact Us',
+            ];
+        @endphp
+
+        @for ($i = 0; $i < count($theme); $i++)
+            @php
+                $sectionNumber = $i + 1;
+                $themeName = ucfirst($theme[$i]);
+            @endphp
+
+            <div class="scroll-indicator flex flex-row-reverse items-center gap-2 group cursor-pointer"
+                id="indicator-{{ $sectionNumber }}" data-section="{{ $sectionNumber }}">
+                <button id="indicator-btn-{{ $sectionNumber }}"
+                    class="w-2 h-2 sm:w-3 sm:h-3 border-2 border-gray-500 hover:bg-white cursor-pointer transition-colors"
+                    data-active-class="bg-white border-black" ...></button>
+                <span
+                    class="text-xs sm:text-base border-b-2 font-semibold mr-2 font-inter border-gray-400 text-gray-400 opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
+                    {{ $themeName }}
+                </span>
+            </div>
+        @endfor
+    </div>
+    <dialog id="teamModal" class="p-0 shadow-xl phone:left-50 sm:left-85 top-120 md:left-110">
+        <div class="relative">
+            <img id="modalImage" src="" alt="" class="w-full h-56 object-cover">
+            <button id="closeModal"
+                class="absolute top-3 right-3 text-white w-10 h-10 outline-none flex items-center justify-center transition-colors">
+                ✕
+            </button>
+        </div>
+        <div class="p-6">
+            <h3 id="modalName" class="text-xl font-bold"></h3>
+            <p id="modalRole" class="text-gray-600 mb-3"></p>
+            <p id="modalBio" class="text-gray-800 mb-4 leading-relaxed"></p>
+            <div id="modalCredentials" class="flex flex-wrap gap-2"></div>
+        </div>
+    </dialog>
+@endsection

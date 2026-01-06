@@ -1,0 +1,170 @@
+@import 'tailwindcss';
+@import './header.css';
+@import './modal.css';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+/* ANIMATION LIBRARY */
+
+@theme {
+    --font-sans: 'Oswald';
+    --font-inter: 'inter';
+    --breakpoint-phone: 390px;
+}
+
+@keyframes zoom-in {
+    from {
+        transform: scale(2);
+    }
+    to {
+        transform: scale(1.5);
+    }
+}
+
+.animate-zoom-in {
+    transform: scale(2);
+    animation: zoom-in 1s ease-out forwards;
+    animation-delay: 1s;
+    overflow: hidden;
+}
+
+@keyframes fade-in {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.animate-fade-in {
+    animation: fade-in 1s ease-out forwards;
+    animation-delay: 2s;
+}
+
+@keyframes zoom-out {
+    0% {
+        font-size: 12rem;
+        transform: translate(0%, -0%) scale(2);
+    }
+    50% {
+        font-size: 12rem;
+        transform: translate(0%, -0%) scale(2);
+    }
+    100% {
+        font-size: 3.75rem;
+        transform: translate(0, 0) scale(1);
+    }
+}
+
+.animate-zoom-out {
+    animation: fade-in 1.5s ease-out forwards;
+}
+
+@media (min-width: 1024px) {
+    .animate-zoom-out {
+        animation: zoom-out 2s ease-out forwards;
+    }
+}
+
+/* Repeat Animation */
+
+@keyframes zoom-in-repeat {
+    from {
+        transform: scale(2);
+    }
+    to {
+        transform: scale(1.5);
+    }
+}
+
+@keyframes zoom-out-repeat {
+    0% {
+        font-size: 12rem;
+        transform: translate(50%, -50%) scale(2);
+    }
+    50% {
+        font-size: 12rem;
+        transform: translate(50%, -50%) scale(2);
+    }
+    100% {
+        font-size: 3.75rem;
+        transform: translate(0, 0) scale(1);
+    }
+}
+
+@keyframes fade-in-repeat-desc {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes fade-in-repeat {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slide-fade-down {
+    0% {
+        opacity: '0';
+        transform: 'translateY(-20px)';
+    }
+    100% {
+        opacity: '1';
+        transform: 'translateY(0)';
+    }
+}
+
+.animate-slide-fade-down {
+    animation: slide-fade-down 0.5s ease-out forwards;
+}
+
+.animate-fade-in-repeat-desc {
+    animation: fade-in-repeat-desc 1s ease-out forwards;
+    animation-delay: 1s;
+}
+
+.animate-on-scroll .animate-zoom-in-repeat {
+    animation: none;
+}
+
+.animate-on-scroll .animate-zoom-out-repeat {
+    animation: none;
+}
+
+.animate-on-scroll .animate-fade-in-repeat {
+    animation: none;
+}
+
+.animate-on-scroll .animate-fade-in-repeat-desc {
+    animation: none;
+}
+
+.animate-on-scroll.active .animate-fade-in-repeat-desc {
+    animation: fade-in-repeat-desc 1s ease forwards;
+    animation-delay: 0.9s;
+}
+
+.animate-on-scroll.active .animate-zoom-in-repeat {
+    animation: zoom-in-repeat 3s ease-out forwards;
+}
+
+.animate-on-scroll.active .animate-zoom-out-repeat {
+    animation: fade-in-repeat 1s ease-out forwards;
+}
+
+@media (min-width: 1024px) {
+    .animate-on-scroll.active .animate-zoom-out-repeat {
+        animation: zoom-out-repeat 1s ease-out forwards;
+    }
+}

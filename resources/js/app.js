@@ -1,0 +1,10 @@
+import './bootstrap';
+import './home';
+import './header';
+import './modal';
+
+import AOS from 'aos';
+
+document.addEventListener('DOMContentLoaded', () => {
+    AOS.init();
+});

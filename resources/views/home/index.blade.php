@@ -4,7 +4,7 @@
     <section class="overflow-x-hidden" id="section-1">
         <div class="relative overflow-hidden" data-hamburger-color="white">
             <a href="#">
-                {{-- PERUBAHAN: asset() -> Vite::asset() & path ke resources --}}
+                {{-- REFACTOR: Menggunakan Vite::asset --}}
                 <img src="{{ Vite::asset('resources/images/home/home-main-banner.jpg') }}" alt=""
                     class="w-full h-full aspect-auto object-cover transform transition-transform animate-zoom-in absolute inset-0 -z-10">
                 <div class="w-full h-200 flex flex-col justify-center text-center items-center px-4 sm:px-6 md:px-10">
@@ -79,7 +79,7 @@
                     @foreach ($swiperContent as $imgContent)
                         <div class="swiper-slide">
                             <div class="slider-image h-full relative">
-                                {{-- PERUBAHAN: Vite::asset() --}}
+                                {{-- REFACTOR: Menggunakan Vite::asset --}}
                                 <img src="{{ Vite::asset($imgContent['image']) }}" alt=""
                                     class="w-full h-full object-cover">
                                 <div class="absolute inset-0 bg-linear-to-t from-black/60 to-transparent"></div>
@@ -147,7 +147,7 @@
                     <div class="col-span-2 cursor-pointer flex flex-col md:justify-end">
                         <a href="#" data-aos="fade-down" data-aos-easing="ease-out-cubic" data-aos-duration="1000">
                             <div class="relative overflow-hidden aspect-2/1">
-                                {{-- PERUBAHAN: Vite::asset() --}}
+                                {{-- REFACTOR: Menggunakan Vite::asset --}}
                                 <img src="{{ Vite::asset('resources/images/home/home-banner-6.jpg') }}" alt=""
                                     class="w-full h-full object-cover">
                                 <div class="absolute inset-0 bg-linear-to-t from-black/60 to-transparent"></div>
@@ -169,7 +169,7 @@
                     <div data-aos="fade-top" data-aos-easing="ease-out-cubic" data-aos-duration="1000">
                         <a href="#" class="group mr-4">
                             <div class="relative overflow-hidden aspect-5/5">
-                                {{-- PERUBAHAN: Vite::asset() --}}
+                                {{-- REFACTOR: Menggunakan Vite::asset --}}
                                 <img src="{{ Vite::asset('resources/images/home/home-banner-4.jpg') }}" alt=""
                                     class="w-full h-full object-cover">
                                 <div class="absolute inset-0 bg-linear-to-t from-black/60 to-transparent"></div>
@@ -192,7 +192,7 @@
                         <a href="#" class="group mr-4 " data-aos="flip-left" data-aos-easing="ease-out-cubic"
                             data-aos-duration="1000">
                             <div class="relative overflow-hidden aspect-5/5">
-                                {{-- PERUBAHAN: Vite::asset() --}}
+                                {{-- REFACTOR: Menggunakan Vite::asset --}}
                                 <img src="{{ Vite::asset('resources/images/home/home-banner-5.jpg') }}" alt=""
                                     class="w-full h-full object-cover">
                                 <div class="absolute inset-0 bg-linear-to-t from-black/60 to-transparent"></div>
@@ -260,7 +260,6 @@
                     <a href="#" class="group inline-block w-[85vw] mr-4 shrink-0" data-aos="flip-left"
                         data-aos-easing="ease-out-cubic" data-aos-duration="1000">
                         <div class="relative overflow-hidden aspect-2/1 rounded-lg">
-                            {{-- PERUBAHAN: Vite::asset() --}}
                             <img src="{{ Vite::asset($item['image']) }}" alt="{{ $item['title'] }}"
                                 class="w-full h-full object-cover">
                             <div class="absolute inset-0 bg-linear-to-t from-black/40 to-transparent"></div>
@@ -279,7 +278,6 @@
                     <a href="#" class="group block" data-aos="flip-left" data-aos-easing="ease-out-cubic"
                         data-aos-duration="1000">
                         <div class="relative overflow-hidden aspect-2/1">
-                            {{-- PERUBAHAN: Vite::asset() --}}
                             <img src="{{ Vite::asset($item['image']) }}" alt="{{ $item['title'] }}"
                                 class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
                             <div
@@ -302,7 +300,7 @@
                 <a href="#"
                     class="px-4 flex gap-2 max-w-fit items-center py-2 font-medium bg-black/70 bg-opacity-75 backdrop-blur-sm hover:bg-white/80 bg-white-80 text-white hover:text-black transition-all duration-300">
                     <h1>VIEW ALL PROJECTS</h1>
-                    {{-- PERUBAHAN: Vite::asset() untuk icon --}}
+                    {{-- REFACTOR: Icon --}}
                     <img src="{{ Vite::asset('resources/images/icon/arrow-right-light.svg') }}" alt="" class="w-4 sm:w-6">
                 </a>
             </div>
@@ -375,7 +373,7 @@
 
                     @foreach ($images as $img)
                         <div class="relative overflow-hidden shadow-lg aspect-3/3 group">
-                            {{-- PERUBAHAN: Vite::asset() --}}
+                            {{-- REFACTOR: Menggunakan Vite::asset --}}
                             <img src="{{ Vite::asset('resources/images/home/' . $img) }}" alt=""
                                 class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
                             <div
@@ -392,7 +390,7 @@
             <a href="#"
                 class="px-4 mt-10 flex gap-2 max-w-fit items-center py-2 font-medium bg-black/80 bg-opacity-75 backdrop-blur-sm hover:bg-black text-white/80 hover:text-white transition-all duration-300">
                 <h1>VIEW FULL SERVICE LIST</h1>
-                {{-- PERUBAHAN: Vite::asset() --}}
+                {{-- REFACTOR: Icon --}}
                 <img src="{{ Vite::asset('resources/images/icon/arrow-right-light.svg') }}" alt="" class="w-4 sm:w-6">
             </a>
         </div>
@@ -402,7 +400,7 @@
         <div class="absolute inset-0 bg-black opacity-60"></div>
         <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center brightness-100">
             <div class="relative" data-aos="fade-up" data-aos-duration="1000">
-                {{-- PERUBAHAN: Vite::asset() --}}
+                {{-- REFACTOR: Menggunakan Vite::asset --}}
                 <img src="{{ Vite::asset('resources/images/home/home-banner-11.jpg') }}"
                     alt="Ikhwan Fathur Razi Ramdani, Lead Architect" class="shadow-xl w-full object-cover aspect-square">
             </div>
@@ -517,7 +515,7 @@
                     <div class="group cursor-pointer team-card group inline-block w-[85vw] mr-4 shrink-0"
                         data-member-index="{{ $index }}">
                         <div class="relative overflow-hidden shadow-lg aspect-square">
-                            {{-- PERUBAHAN: Vite::asset() --}}
+                            {{-- REFACTOR: Menggunakan Vite::asset --}}
                             <img src="{{ Vite::asset($member['image']) }}" alt="{{ $member['name'] }}"
                                 class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
                             <div
@@ -536,7 +534,7 @@
                     <div class="group cursor-pointer team-card" data-member-index="{{ $index }}">
                         <div class="relative overflow-hidden shadow-lg aspect-square" data-aos="zoom-in"
                             data-aos-duration="500">
-                            {{-- PERUBAHAN: Vite::asset() --}}
+                            {{-- REFACTOR: Menggunakan Vite::asset --}}
                             <img src="{{ Vite::asset($member['image']) }}" alt="{{ $member['name'] }}"
                                 class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
                             <div

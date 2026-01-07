@@ -84,7 +84,13 @@
             <div class="max-w-6xl mx-auto font-inter">
                 <h2 class="text-3xl font-bold text-center mb-7">Our Approach</h2>
                 @foreach ($approachItems as $item)
-                    {{-- Loop item approach anda di sini --}}
+                    <div class="text-center flex flex-col items-center p-6" data-aos="zoom-in">
+                            <div class="w-16 h-16 mx-auto text-black flex justify-center">
+                                {!! $item['icon'] !!}
+                            </div>
+                            <h3 class="text-2xl font-medium mb-2">{{ $item['title'] }}</h3>
+                            <p class="text-gray-600 w-100">{{ $item['desc'] }}</p>
+                        </div>
                 @endforeach
             </div>
 

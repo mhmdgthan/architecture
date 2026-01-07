@@ -2,6 +2,7 @@ import './bootstrap';
 import './home';
 import './header';
 import './modal';
+import './carousel';
 
 import AOS from 'aos';
 

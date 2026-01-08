@@ -62,7 +62,7 @@
                     ],
                 ];
             @endphp
-            <div class="glide " id="myGlide">
+            <div class="glide " id="myGlide" data-aos="zoom-in-up">
                 <div class="glide__track" data-glide-el="track">
                     <ul class="glide__slides">
                         @foreach ($swiperContent as $imgContent)
@@ -511,7 +511,7 @@
             </div>
         </div>
     </section>
-    <dialog id="teamModal" class="p-0 shadow-xl phone:left-50 sm:left-85 top-120 md:left-110">
+    <dialog id="teamModal" class="p-0 shadow-xl left-50 phone:left-60 sm:left-85 top-120 md:left-110">
         <div class="relative">
             <img id="modalImage" src="" alt="" class="w-full h-56 object-cover">
             <button id="closeModal"

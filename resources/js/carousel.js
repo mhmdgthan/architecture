@@ -3,7 +3,7 @@ document.addEventListener('DOMContentLoaded', () => {
         type: 'carousel',
         perView: 1,
         gap: 0,
-        autoplay: 5000,
+        autoplay: 3000,
         // Make it truly responsive
         breakpoints: {
             // Optional: if you ever show >1 slide

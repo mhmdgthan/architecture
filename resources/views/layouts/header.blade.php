@@ -4,7 +4,7 @@
             <div class="flex justify-between items-center h-20">
                 <!-- Logo -->
                 <div class="flex items-center">
-                    <img src="{{ asset('assets/img/header/Logo.svg') }}" alt="Logo" class="h-10 w-auto">
+                    <img src="{{ Vite::asset('resources/images/header/logo.png') }}" alt="Logo" class="h-10 w-auto">
                 </div>
 
                 <!-- Hamburger Button -->
@@ -82,3 +82,4 @@
         </nav>
     </div>
 </header>
+

@@ -10,6 +10,4 @@ document.addEventListener('DOMContentLoaded', () => {
     AOS.init();
 });
 
-import.meta.glob([
-  '../images/**',
-]);
+import.meta.glob(['../images/**']);

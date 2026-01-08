@@ -18,7 +18,7 @@ document.addEventListener('DOMContentLoaded', function () {
             const member = teamData[index];
 
             // Populate modal content
-            document.getElementById('modalImage').src = `/${member.image}`;
+            document.getElementById('modalImage').src = `${member.image}`;
             document.getElementById('modalName').textContent = member.name;
             document.getElementById('modalRole').textContent = member.role;
             document.getElementById('modalBio').textContent = member.bio;

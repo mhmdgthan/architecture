@@ -59,7 +59,7 @@ document.addEventListener('DOMContentLoaded', function () {
 // CHANGE COLOR HEADER EVERYTIME SCROLL INTO NEW SECTION
 document.addEventListener('DOMContentLoaded', function () {
     const hamburgerLines = document.querySelectorAll('.hamburger-line');
-    const scrollIndicator = document.querySelectorAll('.scroll-indicator');
+    const logoNavbar = document.getElementById('logo-navbar');
     const colorZones = document.querySelectorAll('[data-hamburger-color]');
     const mobileMenuButton = document.getElementById('mobile-menu-button');
 
@@ -71,12 +71,6 @@ document.addEventListener('DOMContentLoaded', function () {
     let isMenuOpen = false;
     let activeZone = colorZones[0];
     let observer = null;
-
-    const initialColor = colorZones[0]?.dataset.hamburgerColor || 'white';
-    hamburgerLines.forEach((line) => {
-        line.classList.remove('!bg-white', '!bg-black');
-        line.classList.add(`!bg-${initialColor}`);
-    });
 
     function createObserver() {
         return new IntersectionObserver(
@@ -94,6 +88,10 @@ document.addEventListener('DOMContentLoaded', function () {
                     line.classList.remove('!bg-white', '!bg-black');
                     line.classList.add(`!bg-${color}`);
                 });
+                logoNavbar.classList.add('brightness-0', 'invert');
+                if (color === 'black') {
+                    logoNavbar.classList.remove('brightness-0', 'invert');
+                }
             },
             {
                 threshold: [0],
@@ -114,22 +112,15 @@ document.addEventListener('DOMContentLoaded', function () {
                     line.classList.remove('!bg-white', '!bg-black');
                     line.classList.add('!bg-black');
                 });
+                logoNavbar.classList.remove('brightness-0', 'invert');
             } else {
                 const color = activeZone.dataset.hamburgerColor || 'white';
                 hamburgerLines.forEach((line) => {
                     line.classList.remove('!bg-white', '!bg-black');
                     line.classList.add(`!bg-${color}`);
                 });
+                logoNavbar.classList.add('brightness-0', 'invert');
             }
-        });
-    }
-
-    // INITIAL COLOR
-    const firstZone = colorZones[0];
-    if (firstZone) {
-        const color = firstZone.dataset.hamburgerColor || 'white';
-        hamburgerLines.forEach((line) => {
-            line.classList.add(`!bg-${color}`);
         });
     }
 });

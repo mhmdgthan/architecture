@@ -25,7 +25,7 @@
                     <div class="desc-main-banner hidden md:block animate-fade-in opacity-0">
                         <p
                             class="text-xs sm:text-sm tracking-widest font-inter text-white text-shadow-[2px_2px_4px_rgba(0,0,0,0.5)]">
-                            Spaces built for you</p>
+                            Spaces built from your vision</p>
                     </div>
                 </div>
             </a>
@@ -100,39 +100,42 @@
                         'image' => 'resources/images/home/home-image-ppt-5.jpg',
                         'title' => 'Villa Oasis',
                         'category' => 'Residential',
+                        'pdf' => 'assets/pdf/home/pinisi.pptx',
                     ],
                     [
                         'image' => 'resources/images/home/home-image-8.jpg',
                         'title' => 'Urban Hub Jakarta',
                         'category' => 'Urbanism',
+                        'pdf' => 'assets/pdf/home/EFFECT DRAWING OF HAIYUEFU VILLA 2023.07.13.pdf',
                     ],
-                    [
-                        'image' => 'resources/images/home/home-image-ppt-8.jpg',
-                        'title' => 'Green Office Tower',
-                        'category' => 'Commercial',
-                    ],
-                    [
-                        'image' => 'resources/images/home/home-image-3.jpg',
-                        'title' => 'Co-Working Space',
-                        'category' => 'Interior',
-                    ],
-                    [
-                        'image' => 'resources/images/home/home-image-ppt-3.jpg',
-                        'title' => 'Cultural Pavilion',
-                        'category' => 'Public',
-                    ],
-                    [
-                        'image' => 'resources/images/home/home-image-5.jpg',
-                        'title' => 'Mountain Retreat',
-                        'category' => 'Residential',
-                    ],
+                    // [
+                    //     'image' => 'resources/images/home/home-image-ppt-8.jpg',
+                    //     'title' => 'Green Office Tower',
+                    //     'category' => 'Commercial',
+                    // ],
+                    // [
+                    //     'image' => 'resources/images/home/home-image-3.jpg',
+                    //     'title' => 'Co-Working Space',
+                    //     'category' => 'Interior',
+                    // ],
+                    // [
+                    //     'image' => 'resources/images/home/home-image-ppt-3.jpg',
+                    //     'title' => 'Cultural Pavilion',
+                    //     'category' => 'Public',
+                    // ],
+                    // [
+                    //     'image' => 'resources/images/home/home-image-5.jpg',
+                    //     'title' => 'Mountain Retreat',
+                    //     'category' => 'Residential',
+                    // ],
                 ];
             @endphp
+            <!-- RESPONSIVE DESIGN -->
             <div
                 class="md:hidden overflow-x-auto overflow-y-hidden whitespace-nowrap scroll-smooth scrollbar-hide pb-4 px-4">
                 @foreach ($portfolioItems as $item)
-                    <a href="#" class="group inline-block w-[85vw] mr-4 shrink-0" data-aos="flip-left"
-                        data-aos-easing="ease-out-cubic" data-aos-duration="1000">
+                    <a href="{{ asset($item['pdf']) }}" target="_blank" class="group inline-block w-[85vw] mr-4 shrink-0"
+                        data-aos="flip-left" data-aos-easing="ease-out-cubic" data-aos-duration="1000">
                         <div class="relative overflow-hidden aspect-2/1 rounded-lg">
                             <img src="{{ Vite::asset($item['image']) }}" alt="{{ $item['title'] }}"
                                 class="w-full h-full object-cover">
@@ -147,17 +150,18 @@
                     </a>
                 @endforeach
             </div>
-            <div class="hidden md:grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            <!-- lg:grid-cols-3 -->
+            <div class="hidden md:grid grid-cols-2 gap-5">
                 @foreach ($portfolioItems as $item)
-                    <a href="#" class="group block" data-aos="flip-left" data-aos-easing="ease-out-cubic"
-                        data-aos-duration="1000">
+                    <a href="{{ asset($item['pdf']) }}" target="_blank" class="group block" data-aos="flip-left"
+                        data-aos-easing="ease-out-cubic" data-aos-duration="1000">
                         <div class="relative overflow-hidden aspect-2/1">
                             <img src="{{ Vite::asset($item['image']) }}" alt="{{ $item['title'] }}"
                                 class="w-full h-full object-cover object-center transition-transform duration-700 scale-102 group-hover:scale-110">
                             <div
                                 class="absolute inset-0 bg-linear-to-t from-black/40 to-transparent 
                     transition-all duration-300 
-                    group-hover:opacity-0">
+                    group-hover:opacity-0 pointer-events-none">
                             </div>
                             <div
                                 class="absolute inset-0 flex items-end p-6 opacity-0 group-hover:opacity-100 transition-all">
@@ -277,175 +281,229 @@
             </a>
         </div>
     </section>
-    <section id="section-5" class="py-30 px-6 bg-white relative"
-        style="background-image: url({{ Vite::asset('resources/images/home/home-banner-11.jpg') }})"
-        data-hamburger-color="white">
-        <div class="absolute inset-0 bg-black opacity-60"></div>
-        <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center brightness-100">
-            <div class="relative" data-aos="fade-up" data-aos-duration="1000">
-                {{-- REFACTOR: Menggunakan Vite::asset --}}
-                <img src="{{ Vite::asset('resources/images/home/home-banner-11.jpg') }}"
-                    alt="Ikhwan Fathur Razi Ramdani, Lead Architect" class="shadow-xl w-full object-cover aspect-square">
-            </div>
-            <div data-aos="fade-down" data-aos-duration="1000">
-                <h2 class="text-3xl text-white font-bold mb-4">Ikhwan Fathur Razi Ramdani</h2>
-                <p class="text-gray-200 text-lg mb-2">Lead Architect & Founder</p>
+    <!-- HIDE FOR NOW -->
+    <!-- <section id="section-5" class="py-30 px-6 bg-white relative"
+                                                                                                                                                                                                    style="background-image: url({{ Vite::asset('resources/images/home/home-banner-11.jpg') }})"
+                                                                                                                                                                                                    data-hamburger-color="white">
+                                                                                                                                                                                                    <div class="absolute inset-0 bg-black opacity-60"></div>
+                                                                                                                                                                                                    <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center brightness-100">
+                                                                                                                                                                                                        <div class="relative" data-aos="fade-up" data-aos-duration="1000">
+                                                                                                                                                                                                            {{-- REFACTOR: Menggunakan Vite::asset --}}
+                                                                                                                                                                                                            <img src="{{ Vite::asset('resources/images/home/home-banner-11.jpg') }}"
+                                                                                                                                                                                                                alt="Ikhwan Fathur Razi Ramdani, Lead Architect" class="shadow-xl w-full object-cover aspect-square">
+                                                                                                                                                                                                        </div>
+                                                                                                                                                                                                        <div data-aos="fade-down" data-aos-duration="1000">
+                                                                                                                                                                                                            <h2 class="text-3xl text-white font-bold mb-4">Ikhwan Fathur Razi Ramdani</h2>
+                                                                                                                                                                                                            <p class="text-gray-200 text-lg mb-2">Lead Architect & Founder</p>
 
-                <p class="mb-4 text-gray-300 text-shadow-lg/30">
-                    With over 8 years of experience across Southeast Asia, I design spaces that balance innovation,
-                    sustainability, and cultural context. My work has been recognized for its social impact and climate
-                    resilience.
-                </p>
+                                                                                                                                                                                                            <p class="mb-4 text-gray-300 text-shadow-lg/30">
+                                                                                                                                                                                                                With over 8 years of experience across Southeast Asia, I design spaces that balance innovation,
+                                                                                                                                                                                                                sustainability, and cultural context. My work has been recognized for its social impact and climate
+                                                                                                                                                                                                                resilience.
+                                                                                                                                                                                                            </p>
 
-                <p class="mb-6 text-gray-300 text-shadow-lg/30">
-                    I believe architecture should serve people first — creating environments that inspire community,
-                    well-being, and joy.
-                </p>
+                                                                                                                                                                                                            <p class="mb-6 text-gray-300 text-shadow-lg/30">
+                                                                                                                                                                                                                I believe architecture should serve people first — creating environments that inspire community,
+                                                                                                                                                                                                                well-being, and joy.
+                                                                                                                                                                                                            </p>
 
-                <div class="flex flex-wrap gap-2 mb-6">
-                    <span class="bg-gray-100 px-3 py-1 rounded-full text-sm">Garuda Certified</span>
-                    <span class="bg-gray-100 px-3 py-1 rounded-full text-sm">Hon. Mention, Sosro Entrep.</span>
-                    <span class="bg-gray-100 px-3 py-1 rounded-full text-sm">SMK Plus YSB Alumnus</span>
-                </div>
+                                                                                                                                                                                                            <div class="flex flex-wrap gap-2 mb-6">
+                                                                                                                                                                                                                <span class="bg-gray-100 px-3 py-1 rounded-full text-sm">Garuda Certified</span>
+                                                                                                                                                                                                                <span class="bg-gray-100 px-3 py-1 rounded-full text-sm">Hon. Mention, Sosro Entrep.</span>
+                                                                                                                                                                                                                <span class="bg-gray-100 px-3 py-1 rounded-full text-sm">SMK Plus YSB Alumnus</span>
+                                                                                                                                                                                                            </div>
 
-                <a href="/about"
-                    class="inline-flex items-center text-white font-medium border-b border-white hover:opacity-70">
-                    Read Full Story →
-                </a>
-            </div>
-        </div>
-    </section>
-
+                                                                                                                                                                                                            <a href="/about"
+                                                                                                                                                                                                                class="inline-flex items-center text-white font-medium border-b border-white hover:opacity-70">
+                                                                                                                                                                                                                Read Full Story →
+                                                                                                                                                                                                            </a>
+                                                                                                                                                                                                        </div>
+                                                                                                                                                                                                    </div>
+                                                                                                                                                                                                </section> -->
+    <!-- HIDE FOR NOW -->
     <!-- <section id="section-6" class="py-30 px-6 bg-white" data-hamburger-color="black">
-                    @php
-                        $team = [
-                            [
-                                'name' => 'Ikhwan Fathur Razi Ramdani',
-                                'role' => 'Lead Architect & Founder',
-                                'bio' =>
-                                    'With over 8 years of experience across Southeast Asia, I design spaces that balance innovation, sustainability, and cultural context. My work has been recognized for its social impact and climate resilience.',
-                                'image' => 'assets/img/home/home-banner-2.jpg',
-                                'image2' => 'resources/images/home/home-banner-2.jpg',
-                                'credentials' => [
-                                    'Garuda Certified',
-                                    'Hon. Mention, Sosro Entrep.',
-                                    'SMK Plus YSB Alumnus',
-                                ],
-                            ],
-                            [
-                                'name' => 'Rina Wulandari',
-                                'role' => 'Senior Interior Designer',
-                                'bio' =>
-                                    'Passionate about creating functional, beautiful interiors that enhance well-being. Specializes in hospitality and residential design.',
-                                'image' => 'assets/img/home/home-banner-3.jpg',
-                                'image2' => 'resources/images/home/home-banner-3.jpg',
-                                'credentials' => ['Interior Design Diploma', '2023 Design Award Winner'],
-                            ],
-                            [
-                                'name' => 'Dika Pratama',
-                                'role' => 'Urban Planner',
-                                'bio' =>
-                                    'Focuses on sustainable city strategies and public space activation. Believes great cities are built from the ground up — literally and socially.',
-                                'image' => 'assets/img/home/home-banner-4.jpg',
-                                'image2' => 'resources/images/home/home-banner-4.jpg',
-                                'credentials' => ['MSc Urban Planning', 'Community Engagement Specialist'],
-                            ],
-                            [
-                                'name' => 'Dika Pratama',
-                                'role' => 'Urban Planner',
-                                'bio' =>
-                                    'Focuses on sustainable city strategies and public space activation. Believes great cities are built from the ground up — literally and socially.',
-                                'image' => 'assets/img/home/home-banner-5.jpg',
-                                'image2' => 'resources/images/home/home-banner-5.jpg',
-                                'credentials' => ['MSc Urban Planning', 'Community Engagement Specialist'],
-                            ],
-                            [
-                                'name' => 'Dika Pratama',
-                                'role' => 'Urban Planner',
-                                'bio' =>
-                                    'Focuses on sustainable city strategies and public space activation. Believes great cities are built from the ground up — literally and socially.',
-                                'image' => 'assets/img/home/home-banner-6.jpg',
-                                'image2' => 'resources/images/home/home-banner-6.jpg',
-                                'credentials' => ['MSc Urban Planning', 'Community Engagement Specialist'],
-                            ],
-                            [
-                                'name' => 'Dika Pratama',
-                                'role' => 'Urban Planner',
-                                'bio' =>
-                                    'Focuses on sustainable city strategies and public space activation. Believes great cities are built from the ground up — literally and socially.',
-                                'image' => 'assets/img/home/home-banner-7.jpg',
-                                'image2' => 'resources/images/home/home-banner-7.jpg',
-                                'credentials' => ['MSc Urban Planning', 'Community Engagement Specialist'],
-                            ],
-                            [
-                                'name' => 'Dika Pratama',
-                                'role' => 'Urban Planner',
-                                'bio' =>
-                                    'Focuses on sustainable city strategies and public space activation. Believes great cities are built from the ground up — literally and socially.',
-                                'image' => 'assets/img/home/home-banner-8.jpg',
-                                'image2' => 'resources/images/home/home-banner-8.jpg',
-                                'credentials' => ['MSc Urban Planning', 'Community Engagement Specialist'],
-                            ],
-                            [
-                                'name' => 'Dika Pratama',
-                                'role' => 'Urban Planner',
-                                'bio' =>
-                                    'Focuses on sustainable city strategies and public space activation. Believes great cities are built from the ground up — literally and socially.',
-                                'image' => 'assets/img/home/home-banner-9.jpg',
-                                'image2' => 'resources/images/home/home-banner-9.jpg',
-                                'credentials' => ['MSc Urban Planning', 'Community Engagement Specialist'],
-                            ],
-                        ];
-                    @endphp
+                                                                                                                                                                                                                    @php
+                                                                                                                                                                                                                        $team = [
+                                                                                                                                                                                                                            [
+                                                                                                                                                                                                                                'name' =>
+                                                                                                                                                                                                                                    'Ikhwan Fathur Razi Ramdani',
+                                                                                                                                                                                                                                'role' =>
+                                                                                                                                                                                                                                    'Lead Architect & Founder',
+                                                                                                                                                                                                                                'bio' =>
+                                                                                                                                                                                                                                    'With over 8 years of experience across Southeast Asia, I design spaces that balance innovation, sustainability, and cultural context. My work has been recognized for its social impact and climate resilience.',
+                                                                                                                                                                                                                                'image' =>
+                                                                                                                                                                                                                                    'assets/img/home/home-banner-2.jpg',
+                                                                                                                                                                                                                                'image2' =>
+                                                                                                                                                                                                                                    'resources/images/home/home-banner-2.jpg',
+                                                                                                                                                                                                                                'credentials' => [
+                                                                                                                                                                                                                                    'Garuda Certified',
+                                                                                                                                                                                                                                    'Hon. Mention, Sosro Entrep.',
+                                                                                                                                                                                                                                    'SMK Plus YSB Alumnus',
+                                                                                                                                                                                                                                ],
+                                                                                                                                                                                                                            ],
+                                                                                                                                                                                                                            [
+                                                                                                                                                                                                                                'name' =>
+                                                                                                                                                                                                                                    'Rina Wulandari',
+                                                                                                                                                                                                                                'role' =>
+                                                                                                                                                                                                                                    'Senior Interior Designer',
+                                                                                                                                                                                                                                'bio' =>
+                                                                                                                                                                                                                                    'Passionate about creating functional, beautiful interiors that enhance well-being. Specializes in hospitality and residential design.',
+                                                                                                                                                                                                                                'image' =>
+                                                                                                                                                                                                                                    'assets/img/home/home-banner-3.jpg',
+                                                                                                                                                                                                                                'image2' =>
+                                                                                                                                                                                                                                    'resources/images/home/home-banner-3.jpg',
+                                                                                                                                                                                                                                'credentials' => [
+                                                                                                                                                                                                                                    'Interior Design Diploma',
+                                                                                                                                                                                                                                    '2023 Design Award Winner',
+                                                                                                                                                                                                                                ],
+                                                                                                                                                                                                                            ],
+                                                                                                                                                                                                                            [
+                                                                                                                                                                                                                                'name' =>
+                                                                                                                                                                                                                                    'Dika Pratama',
+                                                                                                                                                                                                                                'role' =>
+                                                                                                                                                                                                                                    'Urban Planner',
+                                                                                                                                                                                                                                'bio' =>
+                                                                                                                                                                                                                                    'Focuses on sustainable city strategies and public space activation. Believes great cities are built from the ground up — literally and socially.',
+                                                                                                                                                                                                                                'image' =>
+                                                                                                                                                                                                                                    'assets/img/home/home-banner-4.jpg',
+                                                                                                                                                                                                                                'image2' =>
+                                                                                                                                                                                                                                    'resources/images/home/home-banner-4.jpg',
+                                                                                                                                                                                                                                'credentials' => [
+                                                                                                                                                                                                                                    'MSc Urban Planning',
+                                                                                                                                                                                                                                    'Community Engagement Specialist',
+                                                                                                                                                                                                                                ],
+                                                                                                                                                                                                                            ],
+                                                                                                                                                                                                                            [
+                                                                                                                                                                                                                                'name' =>
+                                                                                                                                                                                                                                    'Dika Pratama',
+                                                                                                                                                                                                                                'role' =>
+                                                                                                                                                                                                                                    'Urban Planner',
+                                                                                                                                                                                                                                'bio' =>
+                                                                                                                                                                                                                                    'Focuses on sustainable city strategies and public space activation. Believes great cities are built from the ground up — literally and socially.',
+                                                                                                                                                                                                                                'image' =>
+                                                                                                                                                                                                                                    'assets/img/home/home-banner-5.jpg',
+                                                                                                                                                                                                                                'image2' =>
+                                                                                                                                                                                                                                    'resources/images/home/home-banner-5.jpg',
+                                                                                                                                                                                                                                'credentials' => [
+                                                                                                                                                                                                                                    'MSc Urban Planning',
+                                                                                                                                                                                                                                    'Community Engagement Specialist',
+                                                                                                                                                                                                                                ],
+                                                                                                                                                                                                                            ],
+                                                                                                                                                                                                                            [
+                                                                                                                                                                                                                                'name' =>
+                                                                                                                                                                                                                                    'Dika Pratama',
+                                                                                                                                                                                                                                'role' =>
+                                                                                                                                                                                                                                    'Urban Planner',
+                                                                                                                                                                                                                                'bio' =>
+                                                                                                                                                                                                                                    'Focuses on sustainable city strategies and public space activation. Believes great cities are built from the ground up — literally and socially.',
+                                                                                                                                                                                                                                'image' =>
+                                                                                                                                                                                                                                    'assets/img/home/home-banner-6.jpg',
+                                                                                                                                                                                                                                'image2' =>
+                                                                                                                                                                                                                                    'resources/images/home/home-banner-6.jpg',
+                                                                                                                                                                                                                                'credentials' => [
+                                                                                                                                                                                                                                    'MSc Urban Planning',
+                                                                                                                                                                                                                                    'Community Engagement Specialist',
+                                                                                                                                                                                                                                ],
+                                                                                                                                                                                                                            ],
+                                                                                                                                                                                                                            [
+                                                                                                                                                                                                                                'name' =>
+                                                                                                                                                                                                                                    'Dika Pratama',
+                                                                                                                                                                                                                                'role' =>
+                                                                                                                                                                                                                                    'Urban Planner',
+                                                                                                                                                                                                                                'bio' =>
+                                                                                                                                                                                                                                    'Focuses on sustainable city strategies and public space activation. Believes great cities are built from the ground up — literally and socially.',
+                                                                                                                                                                                                                                'image' =>
+                                                                                                                                                                                                                                    'assets/img/home/home-banner-7.jpg',
+                                                                                                                                                                                                                                'image2' =>
+                                                                                                                                                                                                                                    'resources/images/home/home-banner-7.jpg',
+                                                                                                                                                                                                                                'credentials' => [
+                                                                                                                                                                                                                                    'MSc Urban Planning',
+                                                                                                                                                                                                                                    'Community Engagement Specialist',
+                                                                                                                                                                                                                                ],
+                                                                                                                                                                                                                            ],
+                                                                                                                                                                                                                            [
+                                                                                                                                                                                                                                'name' =>
+                                                                                                                                                                                                                                    'Dika Pratama',
+                                                                                                                                                                                                                                'role' =>
+                                                                                                                                                                                                                                    'Urban Planner',
+                                                                                                                                                                                                                                'bio' =>
+                                                                                                                                                                                                                                    'Focuses on sustainable city strategies and public space activation. Believes great cities are built from the ground up — literally and socially.',
+                                                                                                                                                                                                                                'image' =>
+                                                                                                                                                                                                                                    'assets/img/home/home-banner-8.jpg',
+                                                                                                                                                                                                                                'image2' =>
+                                                                                                                                                                                                                                    'resources/images/home/home-banner-8.jpg',
+                                                                                                                                                                                                                                'credentials' => [
+                                                                                                                                                                                                                                    'MSc Urban Planning',
+                                                                                                                                                                                                                                    'Community Engagement Specialist',
+                                                                                                                                                                                                                                ],
+                                                                                                                                                                                                                            ],
+                                                                                                                                                                                                                            [
+                                                                                                                                                                                                                                'name' =>
+                                                                                                                                                                                                                                    'Dika Pratama',
+                                                                                                                                                                                                                                'role' =>
+                                                                                                                                                                                                                                    'Urban Planner',
+                                                                                                                                                                                                                                'bio' =>
+                                                                                                                                                                                                                                    'Focuses on sustainable city strategies and public space activation. Believes great cities are built from the ground up — literally and socially.',
+                                                                                                                                                                                                                                'image' =>
+                                                                                                                                                                                                                                    'assets/img/home/home-banner-9.jpg',
+                                                                                                                                                                                                                                'image2' =>
+                                                                                                                                                                                                                                    'resources/images/home/home-banner-9.jpg',
+                                                                                                                                                                                                                                'credentials' => [
+                                                                                                                                                                                                                                    'MSc Urban Planning',
+                                                                                                                                                                                                                                    'Community Engagement Specialist',
+                                                                                                                                                                                                                                ],
+                                                                                                                                                                                                                            ],
+                                                                                                                                                                                                                        ];
+                                                                                                                                                                                                                    @endphp
 
-                                                                                                                        <div class="max-w-6xl mx-auto">
-                                                                                                                            <h2 class="text-4xl font-medium text-center mb-10">Our Design Team</h2>
-                                                                                                                            <p class="text-gray-600 text-center max-w-2xl mx-auto mb-16">
-                                                                                                                                Meet the passionate architects, designers, and thinkers behind our work—driving innovation, sustainability,
-                                                                                                                                and human-centered design across every project.
-                                                                                                                            </p>
-                                                                                                                            <div
-                                                                                                                                class="md:hidden overflow-x-auto overflow-y-hidden whitespace-nowrap scroll-smooth scrollbar-hide pb-4 px-4">
-                                                                                                                                @foreach ($team as $index => $member)
+                                                                                                                                                                                                                                                                                                                        <div class="max-w-6xl mx-auto">
+                                                                                                                                                                                                                                                                                                                            <h2 class="text-4xl font-medium text-center mb-10">Our Design Team</h2>
+                                                                                                                                                                                                                                                                                                                            <p class="text-gray-600 text-center max-w-2xl mx-auto mb-16">
+                                                                                                                                                                                                                                                                                                                                Meet the passionate architects, designers, and thinkers behind our work—driving innovation, sustainability,
+                                                                                                                                                                                                                                                                                                                                and human-centered design across every project.
+                                                                                                                                                                                                                                                                                                                            </p>
+                                                                                                                                                                                                                                                                                                                            <div
+                                                                                                                                                                                                                                                                                                                                class="md:hidden overflow-x-auto overflow-y-hidden whitespace-nowrap scroll-smooth scrollbar-hide pb-4 px-4">
+                                                                                                                                                                                                                                                                                                                                @foreach ($team as $index => $member)
     <div class="group cursor-pointer team-card group inline-block w-[85vw] mr-4 shrink-0"
-                                                                                                                                        data-member-index="{{ $index }}">
-                                                                                                                                        <div class="relative overflow-hidden shadow-lg aspect-square">
-                                                                                                                                            {{-- REFACTOR: Menggunakan Vite::asset --}}
-                                                                                                                                            <img src="{{ Vite::asset($member['image2']) }}" alt="{{ $member['name'] }}"
-                                                                                                                                                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
-                                                                                                                                            <div
-                                                                                                                                                class="absolute inset-0 bg-black/0 group-hover:bg-black/40 transition-opacity flex items-end p-4">
-                                                                                                                                                <div class="text-white">
-                                                                                                                                                    <h3 class="text-xl font-medium">{{ $member['name'] }}</h3>
-                                                                                                                                                    <p class="text-sm opacity-90">{{ $member['role'] }}</p>
-                                                                                                                                                </div>
-                                                                                                                                            </div>
-                                                                                                                                        </div>
-                                                                                                                                    </div>
+                                                                                                                                                                                                                                                                                                                                        data-member-index="{{ $index }}">
+                                                                                                                                                                                                                                                                                                                                        <div class="relative overflow-hidden shadow-lg aspect-square">
+                                                                                                                                                                                                                                                                                                                                            {{-- REFACTOR: Menggunakan Vite::asset --}}
+                                                                                                                                                                                                                                                                                                                                            <img src="{{ Vite::asset($member['image2']) }}" alt="{{ $member['name'] }}"
+                                                                                                                                                                                                                                                                                                                                                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                                                                                                                                                                                                                                                                                                                                            <div
+                                                                                                                                                                                                                                                                                                                                                class="absolute inset-0 bg-black/0 group-hover:bg-black/40 transition-opacity flex items-end p-4">
+                                                                                                                                                                                                                                                                                                                                                <div class="text-white">
+                                                                                                                                                                                                                                                                                                                                                    <h3 class="text-xl font-medium">{{ $member['name'] }}</h3>
+                                                                                                                                                                                                                                                                                                                                                    <p class="text-sm opacity-90">{{ $member['role'] }}</p>
+                                                                                                                                                                                                                                                                                                                                                </div>
+                                                                                                                                                                                                                                                                                                                                            </div>
+                                                                                                                                                                                                                                                                                                                                        </div>
+                                                                                                                                                                                                                                                                                                                                    </div>
     @endforeach
-                                                                                                                            </div>
-                                                                                                                            <div class="hidden md:grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-                                                                                                                                @foreach ($team as $index => $member)
+                                                                                                                                                                                                                                                                                                                            </div>
+                                                                                                                                                                                                                                                                                                                            <div class="hidden md:grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                                                                                                                                                                                                                                                                                                                                @foreach ($team as $index => $member)
     <div class="group cursor-pointer team-card" data-member-index="{{ $index }}">
-                                                                                                                                        <div class="relative overflow-hidden shadow-lg aspect-square" data-aos="zoom-in"
-                                                                                                                                            data-aos-duration="500">
-                                                                                                                                            {{-- REFACTOR: Menggunakan Vite::asset --}}
-                                                                                                                                            <img src="{{ Vite::asset($member['image2']) }}" alt="{{ $member['name'] }}"
-                                                                                                                                                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
-                                                                                                                                            <div
-                                                                                                                                                class="absolute inset-0 bg-black/0 group-hover:bg-black/40 transition-opacity flex items-end p-4">
-                                                                                                                                                <div class="text-white">
-                                                                                                                                                    <h3 class="text-xl font-medium">{{ $member['name'] }}</h3>
-                                                                                                                                                    <p class="text-sm opacity-90">{{ $member['role'] }}</p>
-                                                                                                                                                </div>
-                                                                                                                                            </div>
-                                                                                                                                        </div>
-                                                                                                                                    </div>
+                                                                                                                                                                                                                                                                                                                                        <div class="relative overflow-hidden shadow-lg aspect-square" data-aos="zoom-in"
+                                                                                                                                                                                                                                                                                                                                            data-aos-duration="500">
+                                                                                                                                                                                                                                                                                                                                            {{-- REFACTOR: Menggunakan Vite::asset --}}
+                                                                                                                                                                                                                                                                                                                                            <img src="{{ Vite::asset($member['image2']) }}" alt="{{ $member['name'] }}"
+                                                                                                                                                                                                                                                                                                                                                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                                                                                                                                                                                                                                                                                                                                            <div
+                                                                                                                                                                                                                                                                                                                                                class="absolute inset-0 bg-black/0 group-hover:bg-black/40 transition-opacity flex items-end p-4">
+                                                                                                                                                                                                                                                                                                                                                <div class="text-white">
+                                                                                                                                                                                                                                                                                                                                                    <h3 class="text-xl font-medium">{{ $member['name'] }}</h3>
+                                                                                                                                                                                                                                                                                                                                                    <p class="text-sm opacity-90">{{ $member['role'] }}</p>
+                                                                                                                                                                                                                                                                                                                                                </div>
+                                                                                                                                                                                                                                                                                                                                            </div>
+                                                                                                                                                                                                                                                                                                                                        </div>
+                                                                                                                                                                                                                                                                                                                                    </div>
     @endforeach
-                                                                                                                            </div>
-                                                                                                                            <div id="team-data" class="hidden" data-team="{{ json_encode($team) }}"></div>
-                                                                                                                        </div>
-                </section> -->
+                                                                                                                                                                                                                                                                                                                            </div>
+                                                                                                                                                                                                                                                                                                                            <div id="team-data" class="hidden" data-team="{{ json_encode($team) }}"></div>
+                                                                                                                                                                                                                                                                                                                        </div>
+                                                                                                                                                                                                                </section> -->
 
     <section id="section-7"
         class="relative text-white py-10 px-10 lg:px-20 md:h-screen flex flex-col justify-center bg-no-repeat bg-cover bg-center"

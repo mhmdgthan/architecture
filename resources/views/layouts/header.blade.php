@@ -4,7 +4,8 @@
             <div class="flex justify-between items-center h-20">
                 <!-- Logo -->
                 <div class="flex items-center">
-                    <img src="{{ Vite::asset('resources/images/header/logo.png') }}" alt="Logo" class="h-10 w-auto">
+                    <img id="logo-navbar" src="{{ Vite::asset('resources/images/header/logo.png') }}" alt="Logo"
+                        class="h-10 w-auto brightness-0 invert">
                 </div>
 
                 <!-- Hamburger Button -->

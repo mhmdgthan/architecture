@@ -21,7 +21,7 @@
                     <div class="desc-main-banner hidden md:block animate-fade-in opacity-0">
                         <p
                             class="text-xs sm:text-sm tracking-widest font-inter text-white text-shadow-[2px_2px_4px_rgba(0,0,0,0.5)]">
-                            Spaces built from your vision</p>
+                            {{ $heroSubtitle }}</p>
                     </div>
                 </div>
             </a>
@@ -29,27 +29,30 @@
     </section>
     <section id="section-2" class="pt-15 px-6 bg-white font-sans" data-hamburger-color="black">
         <div class="text-center mb-16 flex flex-col items-center" data-aos="zoom-in">
-            <h2 class="text-4xl sm:text-5xl font-bold mb-2 sm:mb-4 font-sans">WHO WE ARE</h2>
-            <p class=" sm:w-150 md:w-200 pt-5 text-center">A full end-to-end construction company dedicated to bringing your
-                vision to life from the ground up.
-            </p>
+            <h2 class="text-4xl sm:text-5xl font-bold mb-2 sm:mb-4 font-sans">{{ $aboutTitle }}</h2>
+            <p class=" sm:w-150 md:w-200 pt-5 text-center">{{ $aboutDescription }}</p>
         </div>
         <div class="max-w-6xl md:flex justify-center mx-auto items-center mb-24 font-inter">
+            @if(count($swiperContent) > 0)
             <div class="glide " id="myGlide" data-aos="zoom-in-up">
                 <div class="glide__track" data-glide-el="track">
                     <ul class="glide__slides">
                         @foreach ($swiperContent as $imgContent)
                             <li class="glide__slide p-6 text-center relative">
-                                {{-- REFACTOR: Menggunakan Vite::asset --}}
-                                <img src="{{ Vite::asset($imgContent['image']) }}" alt=""
-                                    class="w-full h-130 object-cover shadow-xl/30">
+                                @if(str_starts_with($imgContent['image'], 'uploads/'))
+                                    <img src="{{ asset($imgContent['image']) }}" alt="{{ $imgContent['headline'] }}"
+                                        class="w-full h-130 object-cover shadow-xl/30">
+                                @else
+                                    <img src="{{ Vite::asset($imgContent['image']) }}" alt="{{ $imgContent['headline'] }}"
+                                        class="w-full h-130 object-cover shadow-xl/30">
+                                @endif
                                 <div class="absolute inset-0 flex justify-center items-center sm:items-end p-12">
                                     <div class="text-white text-center sm:text-left text-shadow-lg/70 w-50 sm:w-full">
                                         <div class="text-white text-shadow-lg/70">
                                             <h3 class="text-lg sm:text-2xl font-bold text-white count">
                                                 {{ $imgContent['headline'] }}
                                             </h3>
-                                            <p class="text-sm opacity-90 hidden sm:block  text-gray-300">
+                                            <p class="text-sm opacity-90 hidden sm:block text-gray-300">
                                                 {{ $imgContent['description'] }}
                                             </p>
                                         </div>
@@ -60,6 +63,12 @@
                     </ul>
                 </div>
             </div>
+            @else
+            <div class="text-center py-12">
+                <p class="text-gray-500">No content available</p>
+            </div>
+            @endif
+        </div>
     </section>
 
     <section id="section-3" class="py-20 px-6 relative" data-hamburger-color="white"
@@ -79,9 +88,15 @@
                             <!-- Slider container -->
                             <div class="portfolio-slider" data-slider-id="{{ $index }}">
                                 @foreach ($item['images'] as $imgIndex => $image)
-                                    <img src="{{ Vite::asset($image) }}" alt="{{ $item['title'] }}"
-                                        class="portfolio-image w-full h-full object-cover absolute inset-0"
-                                        style="display: {{ $imgIndex === 0 ? 'block' : 'none' }}; opacity: {{ $imgIndex === 0 ? '1' : '0' }}">
+                                    @if(str_starts_with($image, 'uploads/'))
+                                        <img src="{{ asset($image) }}" alt="{{ $item['title'] }}"
+                                            class="portfolio-image w-full h-full object-cover absolute inset-0"
+                                            style="display: {{ $imgIndex === 0 ? 'block' : 'none' }}; opacity: {{ $imgIndex === 0 ? '1' : '0' }}">
+                                    @else
+                                        <img src="{{ Vite::asset($image) }}" alt="{{ $item['title'] }}"
+                                            class="portfolio-image w-full h-full object-cover absolute inset-0"
+                                            style="display: {{ $imgIndex === 0 ? 'block' : 'none' }}; opacity: {{ $imgIndex === 0 ? '1' : '0' }}">
+                                    @endif
                                 @endforeach
                             </div>
 
@@ -95,30 +110,6 @@
                         </div>
                     </a>
                 @endforeach
-                <!-- CUSTOMIZE CARD -->
-                <a href="https://vr.justeasy.cn/view/17k61o62bi79fd62-1761906754.html"
-                    class=" group inline-block w-[85vw] mr-4 shrink-0 cursor-pointer" data-aos="flip-left"
-                    data-aos-easing="ease-out-cubic" data-aos-duration="1000" target="_blank">
-
-                    <div class="relative overflow-hidden aspect-2/1 rounded-lg">
-                        <!-- Slider container -->
-                        <div class="portfolio-slider" data-slider-id="{{ $index }}">
-                            @foreach ($imgPapan as $indeximg => $imgIndex)
-                                <img src="{{ Vite::asset($imgIndex) }}" alt=""
-                                    class="portfolio-image w-full h-full object-cover absolute inset-0"
-                                    style="display: {{ $indeximg === 0 ? 'block' : 'none' }}; opacity: {{ $indeximg === 0 ? '1' : '0' }}">
-                            @endforeach
-                        </div>
-
-                        <div class="absolute inset-0 bg-linear-to-t from-black/40 to-transparent"></div>
-                        <div class="absolute inset-0 flex items-end p-6">
-                            <div class="text-white">
-                                <h3 class="text-xl font-medium">PAPAN</h3>
-                                <p class="text-sm opacity-90">Modern Office</p>
-                            </div>
-                        </div>
-                    </div>
-                </a>
             </div>
             <!-- END -->
             <!-- lg:grid-cols-3 -->
@@ -131,9 +122,15 @@
                         <div class="relative overflow-hidden aspect-2/1">
                             <div class="portfolio-slider" data-slider-id="{{ $index }}">
                                 @foreach ($item['images'] as $imgIndex => $image)
-                                    <img src="{{ Vite::asset($image) }}" alt="{{ $item['title'] }}"
-                                        class="portfolio-image w-full h-full object-cover object-center absolute inset-0 transition-transform duration-700 scale-102 group-hover:scale-110"
-                                        style="display: {{ $imgIndex === 0 ? 'block' : 'none' }}; opacity: {{ $imgIndex === 0 ? '1' : '0' }}">
+                                    @if(str_starts_with($image, 'uploads/'))
+                                        <img src="{{ asset($image) }}" alt="{{ $item['title'] }}"
+                                            class="portfolio-image w-full h-full object-cover object-center absolute inset-0 transition-transform duration-700 scale-102 group-hover:scale-110"
+                                            style="display: {{ $imgIndex === 0 ? 'block' : 'none' }}; opacity: {{ $imgIndex === 0 ? '1' : '0' }}">
+                                    @else
+                                        <img src="{{ Vite::asset($image) }}" alt="{{ $item['title'] }}"
+                                            class="portfolio-image w-full h-full object-cover object-center absolute inset-0 transition-transform duration-700 scale-102 group-hover:scale-110"
+                                            style="display: {{ $imgIndex === 0 ? 'block' : 'none' }}; opacity: {{ $imgIndex === 0 ? '1' : '0' }}">
+                                    @endif
                                 @endforeach
                             </div>
 
@@ -150,30 +147,6 @@
                         </div>
                     </a>
                 @endforeach
-                <!-- CUSTOMIZE CARD -->
-                <a href="https://vr.justeasy.cn/view/17k61o62bi79fd62-1761906754.html" class=" group block cursor-pointer"
-                    data-aos="flip-left" data-aos-easing="ease-out-cubic" data-aos-duration="1000" target="_blank">
-
-                    <div class="relative overflow-hidden aspect-2/1">
-                        <div class="portfolio-slider" data-slider-id="{{ $index }}">
-                            @foreach ($imgPapan as $indeximg => $imgIndex)
-                                <img src="{{ Vite::asset($imgIndex) }}" alt=""
-                                    class="portfolio-image w-full h-full object-cover object-center absolute inset-0 transition-transform duration-700 scale-102 group-hover:scale-110"
-                                    style="display: {{ $indeximg === 0 ? 'block' : 'none' }}; opacity: {{ $indeximg === 0 ? '1' : '0' }}">
-                            @endforeach
-                        </div>
-
-                        <div
-                            class="absolute inset-0 bg-linear-to-t from-black/40 to-transparent transition-all duration-300 group-hover:opacity-0 pointer-events-none">
-                        </div>
-                        <div class="absolute inset-0 flex items-end p-6 opacity-0 group-hover:opacity-100 transition-all">
-                            <div class="text-white">
-                                <h3 class="text-xl font-medium">PAPAN</h3>
-                                <p class="text-sm opacity-90">Modern Office</p>
-                            </div>
-                        </div>
-                    </div>
-                </a>
             </div>
             <div class="text-center mt-15 tracking-widest flex justify-center">
                 <a href="#"
@@ -184,16 +157,28 @@
                         class="w-4 sm:w-6 group-hover:invert transition-all duration-300">
                 </a>
             </div>
-            <div id="portfolio-data" class="hidden" data-team="{{ json_encode($team) }}"></div>
+            <div id="portfolio-data" class="hidden"></div>
         </div>
     </section>
 
     <section id="section-4" class="py-30 px-6 bg-gray-50" data-hamburger-color="black">
-        <h2 class="uppercase text-5xl text-center font-medium text-black mb-35" data-aos="zoom-in">What We Do</h2>
+        <h2 class="uppercase text-5xl text-center font-medium text-black mb-35" data-aos="zoom-in">{{ $servicesTitle }}</h2>
         <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
             <div>
-                <h2 class="text-3xl font-bold mb-6">Our Full-Service Approach</h2>
+                <h2 class="text-3xl font-bold mb-6">{{ $servicesSubtitle }}</h2>
                 <ul class="space-y-4">
+                    @forelse($services as $service)
+                    <li class="flex flex-col mb-6" data-aos="zoom-in" data-aos-duration="1000" data-aos-delay="{{ 100 * ($loop->index + 1) }}">
+                        <div class="flex items-start">
+                            <span class="text-black font-medium mr-3 mt-1">•</span>
+                            <strong class="text-lg">{{ $service->title }}</strong>
+                        </div>
+                        <p class="mt-1 text-gray-600 pl-6">
+                            {{ $service->description }}
+                        </p>
+                    </li>
+                    @empty
+                    <!-- Fallback jika tidak ada services di database -->
                     <li class="flex flex-col mb-6" data-aos="zoom-in" data-aos-duration="1000" data-aos-delay="100">
                         <div class="flex items-start">
                             <span class="text-black font-medium mr-3 mt-1">•</span>
@@ -203,33 +188,28 @@
                             Brainstorming and visualizing your ideas from sketches to 3D.
                         </p>
                     </li>
-
                     <li class="flex flex-col mb-6" data-aos="zoom-in" data-aos-duration="1000" data-aos-delay="500">
                         <div class="flex items-start">
                             <span class="text-black font-medium mr-3 mt-1">•</span>
-                            <strong class="text-lg">Architecture </strong>
+                            <strong class="text-lg">Architecture</strong>
                         </div>
                         <p class="mt-1 text-gray-600 pl-6">
-                            Transform your ideas into well-planned, functional, and visually appealing designs as the base
-                            of your vision.
+                            Transform your ideas into well-planned, functional, and visually appealing designs as the base of your vision.
                         </p>
                     </li>
-
                     <li class="flex flex-col mb-6" data-aos="zoom-in" data-aos-duration="1000" data-aos-delay="1000">
                         <div class="flex items-start">
                             <span class="text-black font-medium mr-3 mt-1">•</span>
-                            <strong class="text-lg">Interior </strong>
+                            <strong class="text-lg">Interior</strong>
                         </div>
                         <p class="mt-1 text-gray-600 pl-6">
-                            We craft harmonious and comfortable living spaces. From concept themes to constructing the
-                            furniture.
+                            We craft harmonious and comfortable living spaces. From concept themes to constructing the furniture.
                         </p>
                     </li>
-
                     <li class="flex flex-col mb-6" data-aos="zoom-in" data-aos-duration="1000" data-aos-delay="1500">
                         <div class="flex items-start">
                             <span class="text-black font-medium mr-3 mt-1">•</span>
-                            <strong class="text-lg">Construction </strong>
+                            <strong class="text-lg">Construction</strong>
                         </div>
                         <p class="mt-1 text-gray-600 pl-6">
                             Our construction team will bring your vision to life with precision and quality control.
@@ -238,12 +218,13 @@
                     <li class="flex flex-col mb-6" data-aos="zoom-in" data-aos-duration="1000" data-aos-delay="1500">
                         <div class="flex items-start">
                             <span class="text-black font-medium mr-3 mt-1">•</span>
-                            <strong class="text-lg">After Sales </strong>
+                            <strong class="text-lg">After Sales</strong>
                         </div>
                         <p class="mt-1 text-gray-600 pl-6">
                             We provide reliable after-sales support, including maintenance checks, repairs, or replacements.
                         </p>
                     </li>
+                    @endforelse
                 </ul>
             </div>
             <div data-aos="zoom-in-up" data-aos-duration="1000">
@@ -266,7 +247,7 @@
         <div class="flex justify-center">
             <a href="#"
                 class="px-4 mt-10 flex gap-2 max-w-fit items-center py-2 font-medium bg-black/80 bg-opacity-75 backdrop-blur-sm hover:bg-black text-white/80 hover:text-white transition-all duration-300">
-                <h1>VIEW FULL SERVICE LIST</h1>
+                <h1>{{ $servicesButtonText }}</h1>
                 {{-- REFACTOR: Icon --}}
                 <img src="{{ Vite::asset('resources/images/icon/arrow-right-light.svg') }}" alt=""
                     class="w-4 sm:w-6">
@@ -323,115 +304,94 @@
                                                                                                                                                                                                                                                                                     </p>
                                                                                                                                                                                                                                                                                     <div
                                                                                                                                                                                                                                                                                         class="md:hidden overflow-x-auto overflow-y-hidden whitespace-nowrap scroll-smooth scrollbar-hide pb-4 px-4">
-                                                                                                                                                                                                                                                                                        @foreach ($team as $index => $member)
-    <div class="group cursor-pointer team-card group inline-block w-[85vw] mr-4 shrink-0"
-                                                                                                                                                                                                                                                                                                data-member-index="{{ $index }}">
-                                                                                                                                                                                                                                                                                                <div class="relative overflow-hidden shadow-lg aspect-square">
-                                                                                                                                                                                                                                                                                                    {{-- REFACTOR: Menggunakan Vite::asset --}}
-                                                                                                                                                                                                                                                                                                    <img src="{{ Vite::asset($member['image2']) }}" alt="{{ $member['name'] }}"
-                                                                                                                                                                                                                                                                                                        class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
-                                                                                                                                                                                                                                                                                                    <div
-                                                                                                                                                                                                                                                                                                        class="absolute inset-0 bg-black/0 group-hover:bg-black/40 transition-opacity flex items-end p-4">
-                                                                                                                                                                                                                                                                                                        <div class="text-white">
-                                                                                                                                                                                                                                                                                                            <h3 class="text-xl font-medium">{{ $member['name'] }}</h3>
-                                                                                                                                                                                                                                                                                                            <p class="text-sm opacity-90">{{ $member['role'] }}</p>
-                                                                                                                                                                                                                                                                                                        </div>
-                                                                                                                                                                                                                                                                                                    </div>
-                                                                                                                                                                                                                                                                                                </div>
-                                                                                                                                                                                                                                                                                            </div>
-    @endforeach
+                                                                                                                                                                                                                                                                
                                                                                                                                                                                                                                                                                     </div>
                                                                                                                                                                                                                                                                                     <div class="hidden md:grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-                                                                                                                                                                                                                                                                                        @foreach ($team as $index => $member)
-    <div class="group cursor-pointer team-card" data-member-index="{{ $index }}">
-                                                                                                                                                                                                                                                                                                <div class="relative overflow-hidden shadow-lg aspect-square" data-aos="zoom-in"
-                                                                                                                                                                                                                                                                                                    data-aos-duration="500">
-                                                                                                                                                                                                                                                                                                    {{-- REFACTOR: Menggunakan Vite::asset --}}
-                                                                                                                                                                                                                                                                                                    <img src="{{ Vite::asset($member['image2']) }}" alt="{{ $member['name'] }}"
-                                                                                                                                                                                                                                                                                                        class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
-                                                                                                                                                                                                                                                                                                    <div
-                                                                                                                                                                                                                                                                                                        class="absolute inset-0 bg-black/0 group-hover:bg-black/40 transition-opacity flex items-end p-4">
-                                                                                                                                                                                                                                                                                                        <div class="text-white">
-                                                                                                                                                                                                                                                                                                            <h3 class="text-xl font-medium">{{ $member['name'] }}</h3>
-                                                                                                                                                                                                                                                                                                            <p class="text-sm opacity-90">{{ $member['role'] }}</p>
-                                                                                                                                                                                                                                                                                                        </div>
-                                                                                                                                                                                                                                                                                                    </div>
-                                                                                                                                                                                                                                                                                                </div>
-                                                                                                                                                                                                                                                                                            </div>
-    @endforeach
+
                                                                                                                                                                                                                                                                                     </div>
-                                                                                                                                                                                                                                                                                    <div id="team-data" class="hidden" data-team="{{ json_encode($team) }}"></div>
+
                                                                                                                                                                                                                                                                                 </div>
                                                                                                                                                                                                                                                                             </section> -->
 
-    <section id="section-7"
-        class="relative text-white py-10 px-10 lg:px-20 md:h-screen flex flex-col justify-center bg-no-repeat bg-cover bg-center"
-        style="background-image: url({{ Vite::asset('resources/images/home/home-image-6.jpg') }})"
-        data-hamburger-color="white">
-        <div class="absolute inset-0 bg-black opacity-25"></div>
-        <div class="max-w-6xl mx-auto brightness-100">
-            <div class="text-center mb-16">
-                <h2 class="text-4xl font-medium mb-4">Let’s Build Something Remarkable</h2>
-                <p class="text-gray-300 max-w-2xl mx-auto">
-                    Have a project in mind? We’d love to hear about it. Reach out for collaborations, inquiries, or just to
-                    say hello.
-                </p>
+   <section id="section-7"
+    class="relative text-white py-10 px-10 lg:px-20 md:h-screen flex flex-col justify-center bg-no-repeat bg-cover bg-center"
+    style="background-image: url({{ Vite::asset('resources/images/home/home-image-6.jpg') }})"
+    data-hamburger-color="white">
+    <div class="absolute inset-0 bg-black opacity-25"></div>
+    
+    @if(session('success'))
+        <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded mb-4 fixed top-4 right-4 z-50">
+            {{ session('success') }}
+        </div>
+    @endif
+    
+    <div class="max-w-6xl mx-auto brightness-100">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl font-medium mb-4">{{ $contactInfo->section_title }}</h2>
+            <p class="text-gray-300 max-w-2xl mx-auto">
+                {{ $contactInfo->section_description }}
+            </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-12">
+            <div>
+                <h3 class="text-xl font-bold mb-6">{{ $contactInfo->contact_title }}</h3>
+
+                <div class="space-y-4 mb-8">
+                    <div class="flex items-center gap-1">
+                        <i class="ph-light ph-envelope text-2xl"></i>
+                        <a href="mailto:{{ $contactInfo->email }}" class="hover:underline">
+                            {{ $contactInfo->email }}
+                        </a>
+                    </div>
+
+                    <div class="flex items-center gap-1">
+                        <i class="ph-light ph-phone text-2xl"></i>
+                        <a href="tel:{{ str_replace([' ', '-'], '', $contactInfo->phone) }}" class="hover:underline">
+                            {{ $contactInfo->phone }}
+                        </a>
+                    </div>
+
+                    <div class="flex items-center gap-1">
+                        <i class="ph-light ph-map-pin text-2xl"></i>
+                        <span>{{ $contactInfo->address }}</span>
+                    </div>
+                </div>
+
+                <div class="bg-gray-50 p-4">
+                    <p class="text-sm text-gray-700">
+                        <strong>Response Time:</strong> {{ $contactInfo->response_time }}
+                    </p>
+                </div>
             </div>
 
-            <div class="grid md:grid-cols-2 gap-12">
-                <div>
-                    <h3 class="text-xl font-bold mb-6">Get in Touch</h3>
-
-                    <div class="space-y-4 mb-8">
-                        <div class="flex items-center gap-1">
-                            <i class="ph-light ph-envelope text-2xl"></i>
-                            <a href="mailto:hello@yourstudio.com" class="hover:underline">hello@yourstudio.com</a>
-                        </div>
-
-                        <div class="flex items-center gap-1">
-                            <i class="ph-light ph-phone text-2xl"></i>
-                            <a href="tel:+6283896300585" class="hover:underline">+62 838-9630-0585</a>
-                        </div>
-
-                        <div class="flex items-center gap-1">
-                            <i class="ph-light ph-map-pin text-2xl"></i>
-                            <span>Jln. Raya Pagerageung, Tasikmalaya, ST 12345</span>
-                        </div>
+            <div>
+                <form action="{{ route('contact.store') }}" method="POST" class="space-y-4">
+                    @csrf
+                    <div>
+                        <label for="name" class="block text-sm font-medium mb-1">Name</label>
+                        <input type="text" id="name" name="name" required
+                            class="w-full px-4 py-2 border border-gray-300 focus:ring-1 focus:ring-black focus:outline-none text-black">
                     </div>
-
-                    <div class="bg-gray-50 p-4">
-                        <p class="text-sm text-gray-700">
-                            <strong>Response Time:</strong> We aim to reply within 24 business hours.
-                        </p>
+                    <div>
+                        <label for="email" class="block text-sm font-medium mb-1">Email</label>
+                        <input type="email" id="email" name="email" required
+                            class="w-full px-4 py-2 border border-gray-300 focus:ring-1 focus:ring-black focus:outline-none text-black">
                     </div>
-                </div>
-
-                <div>
-                    <form action="#" method="POST" class="space-y-4">
-                        <div>
-                            <label for="name" class="block text-sm font-medium mb-1">Name</label>
-                            <input type="text" id="name" name="name" required
-                                class="w-full px-4 py-2 border border-gray-300 focus:ring-1 focus:ring-black focus:outline-none">
-                        </div>
-                        <div>
-                            <label for="email" class="block text-sm font-medium mb-1">Email</label>
-                            <input type="email" id="email" name="email" required
-                                class="w-full px-4 py-2 border border-gray-300 focus:ring-1 focus:ring-black focus:outline-none">
-                        </div>
-                        <div>
-                            <label for="message" class="block text-sm font-medium mb-1">Message</label>
-                            <textarea id="message" name="message" rows="4" required
-                                class="w-full px-4 py-2 border border-gray-300 focus:ring-1 focus:ring-black focus:outline-none"></textarea>
-                        </div>
-                        <button type="submit"
-                            class="w-full bg-black text-white py-3 px-6 font-medium hover:bg-gray-800 transition-colors">
-                            Send Message
-                        </button>
-                    </form>
-                </div>
+                    <div>
+                        <label for="message" class="block text-sm font-medium mb-1">Message</label>
+                        <textarea id="message" name="message" rows="4" required
+                            class="w-full px-4 py-2 border border-gray-300 focus:ring-1 focus:ring-black focus:outline-none text-black"></textarea>
+                    </div>
+                    <button type="submit"
+                        class="w-full bg-black text-white py-3 px-6 font-medium hover:bg-gray-800 transition-colors">
+                        Send Message
+                    </button>
+                </form>
             </div>
         </div>
-    </section>
+    </div>
+</section>
     <!-- TEAM MODAL -->
     <dialog id="teamModal" class="p-0 shadow-xl left-50 phone:left-60 sm:left-85 top-120 md:left-110">
         <div class="relative">

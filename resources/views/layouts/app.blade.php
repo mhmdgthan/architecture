@@ -39,7 +39,7 @@
 
     <!-- AOS ANIMATION -->
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <!-- Glide JS -->
+
     <script src="https://cdn.jsdelivr.net/npm/@glidejs/glide@3.6.2/dist/glide.min.js"></script>
 </body>
 

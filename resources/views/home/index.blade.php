@@ -33,40 +33,54 @@
             <p class=" sm:w-150 md:w-200 pt-5 text-center">{{ $aboutDescription }}</p>
         </div>
         <div class="max-w-6xl md:flex justify-center mx-auto items-center mb-24 font-inter">
-            @if(count($swiperContent) > 0)
-            <div class="glide " id="myGlide" data-aos="zoom-in-up">
-                <div class="glide__track" data-glide-el="track">
-                    <ul class="glide__slides">
-                        @foreach ($swiperContent as $imgContent)
-                            <li class="glide__slide p-6 text-center relative">
-                                @if(str_starts_with($imgContent['image'], 'uploads/'))
-                                    <img src="{{ asset($imgContent['image']) }}" alt="{{ $imgContent['headline'] }}"
-                                        class="w-full h-130 object-cover shadow-xl/30">
-                                @else
-                                    <img src="{{ Vite::asset($imgContent['image']) }}" alt="{{ $imgContent['headline'] }}"
-                                        class="w-full h-130 object-cover shadow-xl/30">
-                                @endif
-                                <div class="absolute inset-0 flex justify-center items-center sm:items-end p-12">
-                                    <div class="text-white text-center sm:text-left text-shadow-lg/70 w-50 sm:w-full">
-                                        <div class="text-white text-shadow-lg/70">
-                                            <h3 class="text-lg sm:text-2xl font-bold text-white count">
-                                                {{ $imgContent['headline'] }}
-                                            </h3>
-                                            <p class="text-sm opacity-90 hidden sm:block text-gray-300">
-                                                {{ $imgContent['description'] }}
-                                            </p>
+            @if (count($swiperContent) > 0)
+                <div class="glide " id="myGlide" data-aos="zoom-in-up">
+                    <!-- Next/Prev Buttons -->
+                    <div class="glide__arrows hidden lg:block" data-glide-el="controls">
+                        <button data-glide-dir="<"
+                            class="glide__arrow glide__arrow--left absolute -left-13 top-1/2 -translate-y-1/2 z-10  cursor-pointer w-12 h-11 flex items-center justify-center transition">
+                            <img src="{{ Vite::asset('resources/images/icon/arrow-left-light.svg') }}" alt=""
+                                class="w-10 invert-100" data-aos="zoom-in-up">
+                        </button>
+                        <button data-glide-dir=">"
+                            class="glide__arrow glide__arrow--right absolute -right-13 top-1/2 -translate-y-1/2 z-10  cursor-pointer w-12 h-11 flex items-center justify-center transition">
+                            <img src="{{ Vite::asset('resources/images/icon/arrow-right-light.svg') }}" alt=""
+                                class="w-10 invert-100" data-aos="zoom-in-up">
+                        </button>
+                    </div>
+                    <div class="glide__track" data-glide-el="track">
+                        <ul class="glide__slides">
+                            @foreach ($swiperContent as $imgContent)
+                                <li class="glide__slide p-6 text-center relative">
+                                    @if (str_starts_with($imgContent['image'], 'uploads/'))
+                                        <img src="{{ asset($imgContent['image']) }}" alt="{{ $imgContent['headline'] }}"
+                                            class="w-full h-130 object-cover shadow-xl/30">
+                                    @else
+                                        <img src="{{ Vite::asset($imgContent['image']) }}"
+                                            alt="{{ $imgContent['headline'] }}"
+                                            class="w-full h-130 object-cover shadow-xl/30">
+                                    @endif
+                                    <div class="absolute inset-0 flex justify-center items-center sm:items-end p-12">
+                                        <div class="text-white text-center sm:text-left text-shadow-lg/70 w-50 sm:w-full">
+                                            <div class="text-white text-shadow-lg/70">
+                                                <h3 class="text-lg sm:text-2xl font-bold text-white count">
+                                                    {{ $imgContent['headline'] }}
+                                                </h3>
+                                                <p class="text-sm opacity-90 hidden sm:block text-gray-300">
+                                                    {{ $imgContent['description'] }}
+                                                </p>
+                                            </div>
                                         </div>
                                     </div>
-                                </div>
-                            </li>
-                        @endforeach
-                    </ul>
+                                </li>
+                            @endforeach
+                        </ul>
+                    </div>
                 </div>
-            </div>
             @else
-            <div class="text-center py-12">
-                <p class="text-gray-500">No content available</p>
-            </div>
+                <div class="text-center py-12">
+                    <p class="text-gray-500">No content available</p>
+                </div>
             @endif
         </div>
     </section>
@@ -88,7 +102,7 @@
                             <!-- Slider container -->
                             <div class="portfolio-slider" data-slider-id="{{ $index }}">
                                 @foreach ($item['images'] as $imgIndex => $image)
-                                    @if(str_starts_with($image, 'uploads/'))
+                                    @if (str_starts_with($image, 'uploads/'))
                                         <img src="{{ asset($image) }}" alt="{{ $item['title'] }}"
                                             class="portfolio-image w-full h-full object-cover absolute inset-0"
                                             style="display: {{ $imgIndex === 0 ? 'block' : 'none' }}; opacity: {{ $imgIndex === 0 ? '1' : '0' }}">
@@ -122,7 +136,7 @@
                         <div class="relative overflow-hidden aspect-2/1">
                             <div class="portfolio-slider" data-slider-id="{{ $index }}">
                                 @foreach ($item['images'] as $imgIndex => $image)
-                                    @if(str_starts_with($image, 'uploads/'))
+                                    @if (str_starts_with($image, 'uploads/'))
                                         <img src="{{ asset($image) }}" alt="{{ $item['title'] }}"
                                             class="portfolio-image w-full h-full object-cover object-center absolute inset-0 transition-transform duration-700 scale-102 group-hover:scale-110"
                                             style="display: {{ $imgIndex === 0 ? 'block' : 'none' }}; opacity: {{ $imgIndex === 0 ? '1' : '0' }}">
@@ -162,68 +176,76 @@
     </section>
 
     <section id="section-4" class="py-30 px-6 bg-gray-50" data-hamburger-color="black">
-        <h2 class="uppercase text-5xl text-center font-medium text-black mb-35" data-aos="zoom-in">{{ $servicesTitle }}</h2>
+        <h2 class="uppercase text-5xl text-center font-medium text-black mb-35" data-aos="zoom-in">{{ $servicesTitle }}
+        </h2>
         <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
             <div>
                 <h2 class="text-3xl font-bold mb-6">{{ $servicesSubtitle }}</h2>
                 <ul class="space-y-4">
                     @forelse($services as $service)
-                    <li class="flex flex-col mb-6" data-aos="zoom-in" data-aos-duration="1000" data-aos-delay="{{ 100 * ($loop->index + 1) }}">
-                        <div class="flex items-start">
-                            <span class="text-black font-medium mr-3 mt-1">•</span>
-                            <strong class="text-lg">{{ $service->title }}</strong>
-                        </div>
-                        <p class="mt-1 text-gray-600 pl-6">
-                            {{ $service->description }}
-                        </p>
-                    </li>
+                        <li class="flex flex-col mb-6" data-aos="zoom-in" data-aos-duration="1000"
+                            data-aos-delay="{{ 100 * ($loop->index + 1) }}">
+                            <div class="flex items-start">
+                                <span class="text-black font-medium mr-3 mt-1">•</span>
+                                <strong class="text-lg">{{ $service->title }}</strong>
+                            </div>
+                            <p class="mt-1 text-gray-600 pl-6">
+                                {{ $service->description }}
+                            </p>
+                        </li>
                     @empty
-                    <!-- Fallback jika tidak ada services di database -->
-                    <li class="flex flex-col mb-6" data-aos="zoom-in" data-aos-duration="1000" data-aos-delay="100">
-                        <div class="flex items-start">
-                            <span class="text-black font-medium mr-3 mt-1">•</span>
-                            <strong class="text-lg">Concept Design</strong>
-                        </div>
-                        <p class="mt-1 text-gray-600 pl-6">
-                            Brainstorming and visualizing your ideas from sketches to 3D.
-                        </p>
-                    </li>
-                    <li class="flex flex-col mb-6" data-aos="zoom-in" data-aos-duration="1000" data-aos-delay="500">
-                        <div class="flex items-start">
-                            <span class="text-black font-medium mr-3 mt-1">•</span>
-                            <strong class="text-lg">Architecture</strong>
-                        </div>
-                        <p class="mt-1 text-gray-600 pl-6">
-                            Transform your ideas into well-planned, functional, and visually appealing designs as the base of your vision.
-                        </p>
-                    </li>
-                    <li class="flex flex-col mb-6" data-aos="zoom-in" data-aos-duration="1000" data-aos-delay="1000">
-                        <div class="flex items-start">
-                            <span class="text-black font-medium mr-3 mt-1">•</span>
-                            <strong class="text-lg">Interior</strong>
-                        </div>
-                        <p class="mt-1 text-gray-600 pl-6">
-                            We craft harmonious and comfortable living spaces. From concept themes to constructing the furniture.
-                        </p>
-                    </li>
-                    <li class="flex flex-col mb-6" data-aos="zoom-in" data-aos-duration="1000" data-aos-delay="1500">
-                        <div class="flex items-start">
-                            <span class="text-black font-medium mr-3 mt-1">•</span>
-                            <strong class="text-lg">Construction</strong>
-                        </div>
-                        <p class="mt-1 text-gray-600 pl-6">
-                            Our construction team will bring your vision to life with precision and quality control.
-                        </p>
-                    </li>
-                    <li class="flex flex-col mb-6" data-aos="zoom-in" data-aos-duration="1000" data-aos-delay="1500">
-                        <div class="flex items-start">
-                            <span class="text-black font-medium mr-3 mt-1">•</span>
-                            <strong class="text-lg">After Sales</strong>
-                        </div>
-                        <p class="mt-1 text-gray-600 pl-6">
-                            We provide reliable after-sales support, including maintenance checks, repairs, or replacements.
-                        </p>
-                    </li>
+                        <!-- Fallback jika tidak ada services di database -->
+                        <li class="flex flex-col mb-6" data-aos="zoom-in" data-aos-duration="1000" data-aos-delay="100">
+                            <div class="flex items-start">
+                                <span class="text-black font-medium mr-3 mt-1">•</span>
+                                <strong class="text-lg">Concept Design</strong>
+                            </div>
+                            <p class="mt-1 text-gray-600 pl-6">
+                                Brainstorming and visualizing your ideas from sketches to 3D.
+                            </p>
+                        </li>
+                        <li class="flex flex-col mb-6" data-aos="zoom-in" data-aos-duration="1000" data-aos-delay="500">
+                            <div class="flex items-start">
+                                <span class="text-black font-medium mr-3 mt-1">•</span>
+                                <strong class="text-lg">Architecture</strong>
+                            </div>
+                            <p class="mt-1 text-gray-600 pl-6">
+                                Transform your ideas into well-planned, functional, and visually appealing designs as the
+                                base of your vision.
+                            </p>
+                        </li>
+                        <li class="flex flex-col mb-6" data-aos="zoom-in" data-aos-duration="1000"
+                            data-aos-delay="1000">
+                            <div class="flex items-start">
+                                <span class="text-black font-medium mr-3 mt-1">•</span>
+                                <strong class="text-lg">Interior</strong>
+                            </div>
+                            <p class="mt-1 text-gray-600 pl-6">
+                                We craft harmonious and comfortable living spaces. From concept themes to constructing the
+                                furniture.
+                            </p>
+                        </li>
+                        <li class="flex flex-col mb-6" data-aos="zoom-in" data-aos-duration="1000"
+                            data-aos-delay="1500">
+                            <div class="flex items-start">
+                                <span class="text-black font-medium mr-3 mt-1">•</span>
+                                <strong class="text-lg">Construction</strong>
+                            </div>
+                            <p class="mt-1 text-gray-600 pl-6">
+                                Our construction team will bring your vision to life with precision and quality control.
+                            </p>
+                        </li>
+                        <li class="flex flex-col mb-6" data-aos="zoom-in" data-aos-duration="1000"
+                            data-aos-delay="1500">
+                            <div class="flex items-start">
+                                <span class="text-black font-medium mr-3 mt-1">•</span>
+                                <strong class="text-lg">After Sales</strong>
+                            </div>
+                            <p class="mt-1 text-gray-600 pl-6">
+                                We provide reliable after-sales support, including maintenance checks, repairs, or
+                                replacements.
+                            </p>
+                        </li>
                     @endforelse
                 </ul>
             </div>
@@ -256,142 +278,175 @@
     </section>
     <!-- HIDE FOR NOW -->
     <!-- <section id="section-5" class="py-30 px-6 bg-white relative"
-                                                                                                                                                                                                                                                                        style="background-image: url({{ Vite::asset('resources/images/home/home-banner-11.jpg') }})"
-                                                                                                                                                                                                                                                                        data-hamburger-color="white">
-                                                                                                                                                                                                                                                                        <div class="absolute inset-0 bg-black opacity-60"></div>
-                                                                                                                                                                                                                                                                        <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center brightness-100">
-                                                                                                                                                                                                                                                                            <div class="relative" data-aos="fade-up" data-aos-duration="1000">
-                                                                                                                                                                                                                                                                                {{-- REFACTOR: Menggunakan Vite::asset --}}
-                                                                                                                                                                                                                                                                                <img src="{{ Vite::asset('resources/images/home/home-banner-11.jpg') }}"
-                                                                                                                                                                                                                                                                                    alt="Ikhwan Fathur Razi Ramdani, Lead Architect" class="shadow-xl w-full object-cover aspect-square">
-                                                                                                                                                                                                                                                                            </div>
-                                                                                                                                                                                                                                                                            <div data-aos="fade-down" data-aos-duration="1000">
-                                                                                                                                                                                                                                                                                <h2 class="text-3xl text-white font-bold mb-4">Ikhwan Fathur Razi Ramdani</h2>
-                                                                                                                                                                                                                                                                                <p class="text-gray-200 text-lg mb-2">Lead Architect & Founder</p>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            style="background-image: url({{ Vite::asset('resources/images/home/home-banner-11.jpg') }})"
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            data-hamburger-color="white">
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            <div class="absolute inset-0 bg-black opacity-60"></div>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center brightness-100">
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                <div class="relative" data-aos="fade-up" data-aos-duration="1000">
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    {{-- REFACTOR: Menggunakan Vite::asset --}}
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    <img src="{{ Vite::asset('resources/images/home/home-banner-11.jpg') }}"
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        alt="Ikhwan Fathur Razi Ramdani, Lead Architect" class="shadow-xl w-full object-cover aspect-square">
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                </div>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                <div data-aos="fade-down" data-aos-duration="1000">
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    <h2 class="text-3xl text-white font-bold mb-4">Ikhwan Fathur Razi Ramdani</h2>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    <p class="text-gray-200 text-lg mb-2">Lead Architect & Founder</p>
 
-                                                                                                                                                                                                                                                                                <p class="mb-4 text-gray-300 text-shadow-lg/30">
-                                                                                                                                                                                                                                                                                    With over 8 years of experience across Southeast Asia, I design spaces that balance innovation,
-                                                                                                                                                                                                                                                                                    sustainability, and cultural context. My work has been recognized for its social impact and climate
-                                                                                                                                                                                                                                                                                    resilience.
-                                                                                                                                                                                                                                                                                </p>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    <p class="mb-4 text-gray-300 text-shadow-lg/30">
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        With over 8 years of experience across Southeast Asia, I design spaces that balance innovation,
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        sustainability, and cultural context. My work has been recognized for its social impact and climate
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        resilience.
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    </p>
 
-                                                                                                                                                                                                                                                                                <p class="mb-6 text-gray-300 text-shadow-lg/30">
-                                                                                                                                                                                                                                                                                    I believe architecture should serve people first — creating environments that inspire community,
-                                                                                                                                                                                                                                                                                    well-being, and joy.
-                                                                                                                                                                                                                                                                                </p>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    <p class="mb-6 text-gray-300 text-shadow-lg/30">
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        I believe architecture should serve people first — creating environments that inspire community,
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        well-being, and joy.
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    </p>
 
-                                                                                                                                                                                                                                                                                <div class="flex flex-wrap gap-2 mb-6">
-                                                                                                                                                                                                                                                                                    <span class="bg-gray-100 px-3 py-1 rounded-full text-sm">Garuda Certified</span>
-                                                                                                                                                                                                                                                                                    <span class="bg-gray-100 px-3 py-1 rounded-full text-sm">Hon. Mention, Sosro Entrep.</span>
-                                                                                                                                                                                                                                                                                    <span class="bg-gray-100 px-3 py-1 rounded-full text-sm">SMK Plus YSB Alumnus</span>
-                                                                                                                                                                                                                                                                                </div>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    <div class="flex flex-wrap gap-2 mb-6">
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        <span class="bg-gray-100 px-3 py-1 rounded-full text-sm">Garuda Certified</span>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        <span class="bg-gray-100 px-3 py-1 rounded-full text-sm">Hon. Mention, Sosro Entrep.</span>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        <span class="bg-gray-100 px-3 py-1 rounded-full text-sm">SMK Plus YSB Alumnus</span>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    </div>
 
-                                                                                                                                                                                                                                                                                <a href="/about"
-                                                                                                                                                                                                                                                                                    class="inline-flex items-center text-white font-medium border-b border-white hover:opacity-70">
-                                                                                                                                                                                                                                                                                    Read Full Story →
-                                                                                                                                                                                                                                                                                </a>
-                                                                                                                                                                                                                                                                            </div>
-                                                                                                                                                                                                                                                                        </div>
-                                                                                                                                                                                                                                                                    </section> -->
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    <a href="/about"
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        class="inline-flex items-center text-white font-medium border-b border-white hover:opacity-70">
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        Read Full Story →
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    </a>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                </div>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            </div>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        </section> -->
     <!-- HIDE FOR NOW -->
     <!-- <section id="section-6" class="py-30 px-6 bg-white" data-hamburger-color="black">
 
-                                                                                                                                                                                                                                                                                <div class="max-w-6xl mx-auto">
-                                                                                                                                                                                                                                                                                    <h2 class="text-4xl font-medium text-center mb-10">Our Design Team</h2>
-                                                                                                                                                                                                                                                                                    <p class="text-gray-600 text-center max-w-2xl mx-auto mb-16">
-                                                                                                                                                                                                                                                                                        Meet the passionate architects, designers, and thinkers behind our work—driving innovation, sustainability,
-                                                                                                                                                                                                                                                                                        and human-centered design across every project.
-                                                                                                                                                                                                                                                                                    </p>
-                                                                                                                                                                                                                                                                                    <div
-                                                                                                                                                                                                                                                                                        class="md:hidden overflow-x-auto overflow-y-hidden whitespace-nowrap scroll-smooth scrollbar-hide pb-4 px-4">
-                                                                                                                                                                                                                                                                
-                                                                                                                                                                                                                                                                                    </div>
-                                                                                                                                                                                                                                                                                    <div class="hidden md:grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                                                                                                                                                                                                                                                                                                <div class="max-w-6xl mx-auto">
+                                                                                                                                                                                                                                                                                                    <h2 class="text-4xl font-medium text-center mb-10">Our Design Team</h2>
+                                                                                                                                                                                                                                                                                                    <p class="text-gray-600 text-center max-w-2xl mx-auto mb-16">
+                                                                                                                                                                                                                                                                                                        Meet the passionate architects, designers, and thinkers behind our work—driving innovation, sustainability,
+                                                                                                                                                                                                                                                                                                        and human-centered design across every project.
+                                                                                                                                                                                                                                                                                                    </p>
+                                                                                                                                                                                                                                                                                                    <div
+                                                                                                                                                                                                                                                                                                        class="md:hidden overflow-x-auto overflow-y-hidden whitespace-nowrap scroll-smooth scrollbar-hide pb-4 px-4">
+                                                                                                                                                                                                                                                                                                        @foreach ($team as $index => $member)
+    <div class="group cursor-pointer team-card group inline-block w-[85vw] mr-4 shrink-0"
+                                                                                                                                                                                                                                                                                                                data-member-index="{{ $index }}">
+                                                                                                                                                                                                                                                                                                                <div class="relative overflow-hidden shadow-lg aspect-square">
+                                                                                                                                                                                                                                                                                                                    {{-- REFACTOR: Menggunakan Vite::asset --}}
+                                                                                                                                                                                                                                                                                                                    <img src="{{ Vite::asset($member['image2']) }}" alt="{{ $member['name'] }}"
+                                                                                                                                                                                                                                                                                                                        class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                                                                                                                                                                                                                                                                                                                    <div
+                                                                                                                                                                                                                                                                                                                        class="absolute inset-0 bg-black/0 group-hover:bg-black/40 transition-opacity flex items-end p-4">
+                                                                                                                                                                                                                                                                                                                        <div class="text-white">
+                                                                                                                                                                                                                                                                                                                            <h3 class="text-xl font-medium">{{ $member['name'] }}</h3>
+                                                                                                                                                                                                                                                                                                                            <p class="text-sm opacity-90">{{ $member['role'] }}</p>
+                                                                                                                                                                                                                                                                                                                        </div>
+                                                                                                                                                                                                                                                                                                                    </div>
+                                                                                                                                                                                                                                                                                                                </div>
+                                                                                                                                                                                                                                                                                                            </div>
+    @endforeach
+                                                                                                                                                                                                                                                                                                    </div>
+                                                                                                                                                                                                                                                                                                    <div class="hidden md:grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                                                                                                                                                                                                                                                                                                        @foreach ($team as $index => $member)
+    <div class="group cursor-pointer team-card" data-member-index="{{ $index }}">
+                                                                                                                                                                                                                                                                                                                <div class="relative overflow-hidden shadow-lg aspect-square" data-aos="zoom-in"
+                                                                                                                                                                                                                                                                                                                    data-aos-duration="500">
+                                                                                                                                                                                                                                                                                                                    {{-- REFACTOR: Menggunakan Vite::asset --}}
+                                                                                                                                                                                                                                                                                                                    <img src="{{ Vite::asset($member['image2']) }}" alt="{{ $member['name'] }}"
+                                                                                                                                                                                                                                                                                                                        class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                                                                                                                                                                                                                                                                                                                    <div
+                                                                                                                                                                                                                                                                                                                        class="absolute inset-0 bg-black/0 group-hover:bg-black/40 transition-opacity flex items-end p-4">
+                                                                                                                                                                                                                                                                                                                        <div class="text-white">
+                                                                                                                                                                                                                                                                                                                            <h3 class="text-xl font-medium">{{ $member['name'] }}</h3>
+                                                                                                                                                                                                                                                                                                                            <p class="text-sm opacity-90">{{ $member['role'] }}</p>
+                                                                                                                                                                                                                                                                                                                        </div>
+                                                                                                                                                                                                                                                                                                                    </div>
+                                                                                                                                                                                                                                                                                                                </div>
+                                                                                                                                                                                                                                                                                                            </div>
+    @endforeach
+                                                                                                                                                                                                                                                                                                    </div>
+                                                                                                                                                                                                                                                                                                    <div id="team-data" class="hidden" data-team="{{ json_encode($team) }}"></div>
+                                                                                                                                                                                                                                                                                                </div>
+                                                                                                                                                                                                                                                                                            </section> -->
 
-                                                                                                                                                                                                                                                                                    </div>
+    <section id="section-7"
+        class="relative text-white py-10 px-10 lg:px-20 md:h-screen flex flex-col justify-center bg-no-repeat bg-cover bg-center"
+        style="background-image: url({{ Vite::asset('resources/images/home/home-image-6.jpg') }})"
+        data-hamburger-color="white">
+        <div class="absolute inset-0 bg-black opacity-25"></div>
 
-                                                                                                                                                                                                                                                                                </div>
-                                                                                                                                                                                                                                                                            </section> -->
+        @if (session('success'))
+            <div
+                class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded mb-4 fixed top-4 right-4 z-50">
+                {{ session('success') }}
+            </div>
+        @endif
 
-   <section id="section-7"
-    class="relative text-white py-10 px-10 lg:px-20 md:h-screen flex flex-col justify-center bg-no-repeat bg-cover bg-center"
-    style="background-image: url({{ Vite::asset('resources/images/home/home-image-6.jpg') }})"
-    data-hamburger-color="white">
-    <div class="absolute inset-0 bg-black opacity-25"></div>
-    
-    @if(session('success'))
-        <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded mb-4 fixed top-4 right-4 z-50">
-            {{ session('success') }}
-        </div>
-    @endif
-    
-    <div class="max-w-6xl mx-auto brightness-100">
-        <div class="text-center mb-16">
-            <h2 class="text-4xl font-medium mb-4">{{ $contactInfo->section_title }}</h2>
-            <p class="text-gray-300 max-w-2xl mx-auto">
-                {{ $contactInfo->section_description }}
-            </p>
-        </div>
+        <div class="max-w-6xl mx-auto brightness-100">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-medium mb-4">{{ $contactInfo->section_title }}</h2>
+                <p class="text-gray-300 max-w-2xl mx-auto">
+                    {{ $contactInfo->section_description }}
+                </p>
+            </div>
 
-        <div class="grid md:grid-cols-2 gap-12">
-            <div>
-                <h3 class="text-xl font-bold mb-6">{{ $contactInfo->contact_title }}</h3>
+            <div class="grid md:grid-cols-2 gap-12">
+                <div>
+                    <h3 class="text-xl font-bold mb-6">{{ $contactInfo->contact_title }}</h3>
 
-                <div class="space-y-4 mb-8">
-                    <div class="flex items-center gap-1">
-                        <i class="ph-light ph-envelope text-2xl"></i>
-                        <a href="mailto:{{ $contactInfo->email }}" class="hover:underline">
-                            {{ $contactInfo->email }}
-                        </a>
+                    <div class="space-y-4 mb-8">
+                        <div class="flex items-center gap-1">
+                            <i class="ph-light ph-envelope text-2xl"></i>
+                            <a href="mailto:{{ $contactInfo->email }}" class="hover:underline">
+                                {{ $contactInfo->email }}
+                            </a>
+                        </div>
+
+                        <div class="flex items-center gap-1">
+                            <i class="ph-light ph-phone text-2xl"></i>
+                            <a href="tel:{{ str_replace([' ', '-'], '', $contactInfo->phone) }}" class="hover:underline">
+                                {{ $contactInfo->phone }}
+                            </a>
+                        </div>
+
+                        <div class="flex items-center gap-1">
+                            <i class="ph-light ph-map-pin text-2xl"></i>
+                            <span>{{ $contactInfo->address }}</span>
+                        </div>
                     </div>
 
-                    <div class="flex items-center gap-1">
-                        <i class="ph-light ph-phone text-2xl"></i>
-                        <a href="tel:{{ str_replace([' ', '-'], '', $contactInfo->phone) }}" class="hover:underline">
-                            {{ $contactInfo->phone }}
-                        </a>
-                    </div>
-
-                    <div class="flex items-center gap-1">
-                        <i class="ph-light ph-map-pin text-2xl"></i>
-                        <span>{{ $contactInfo->address }}</span>
+                    <div class="bg-gray-50 p-4">
+                        <p class="text-sm text-gray-700">
+                            <strong>Response Time:</strong> {{ $contactInfo->response_time }}
+                        </p>
                     </div>
                 </div>
 
-                <div class="bg-gray-50 p-4">
-                    <p class="text-sm text-gray-700">
-                        <strong>Response Time:</strong> {{ $contactInfo->response_time }}
-                    </p>
+                <div>
+                    <form action="{{ route('contact.store') }}" method="POST" class="space-y-4">
+                        @csrf
+                        <div>
+                            <label for="name" class="block text-sm font-medium mb-1">Name</label>
+                            <input type="text" id="name" name="name" required
+                                class="w-full px-4 py-2 border border-gray-300 focus:ring-1 focus:ring-black focus:outline-none text-black">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-medium mb-1">Email</label>
+                            <input type="email" id="email" name="email" required
+                                class="w-full px-4 py-2 border border-gray-300 focus:ring-1 focus:ring-black focus:outline-none text-black">
+                        </div>
+                        <div>
+                            <label for="message" class="block text-sm font-medium mb-1">Message</label>
+                            <textarea id="message" name="message" rows="4" required
+                                class="w-full px-4 py-2 border border-gray-300 focus:ring-1 focus:ring-black focus:outline-none text-black"></textarea>
+                        </div>
+                        <button type="submit"
+                            class="w-full bg-black text-white py-3 px-6 font-medium hover:bg-gray-800 transition-colors">
+                            Send Message
+                        </button>
+                    </form>
                 </div>
             </div>
-
-            <div>
-                <form action="{{ route('contact.store') }}" method="POST" class="space-y-4">
-                    @csrf
-                    <div>
-                        <label for="name" class="block text-sm font-medium mb-1">Name</label>
-                        <input type="text" id="name" name="name" required
-                            class="w-full px-4 py-2 border border-gray-300 focus:ring-1 focus:ring-black focus:outline-none text-black">
-                    </div>
-                    <div>
-                        <label for="email" class="block text-sm font-medium mb-1">Email</label>
-                        <input type="email" id="email" name="email" required
-                            class="w-full px-4 py-2 border border-gray-300 focus:ring-1 focus:ring-black focus:outline-none text-black">
-                    </div>
-                    <div>
-                        <label for="message" class="block text-sm font-medium mb-1">Message</label>
-                        <textarea id="message" name="message" rows="4" required
-                            class="w-full px-4 py-2 border border-gray-300 focus:ring-1 focus:ring-black focus:outline-none text-black"></textarea>
-                    </div>
-                    <button type="submit"
-                        class="w-full bg-black text-white py-3 px-6 font-medium hover:bg-gray-800 transition-colors">
-                        Send Message
-                    </button>
-                </form>
-            </div>
         </div>
-    </div>
-</section>
+    </section>
     <!-- TEAM MODAL -->
     <dialog id="teamModal" class="p-0 shadow-xl left-50 phone:left-60 sm:left-85 top-120 md:left-110">
         <div class="relative">

@@ -38,7 +38,7 @@ class SettingsSeeder extends Seeder
         ];
 
         foreach ($settings as $setting) {
-            DB::table('settings')->insert(array_merge($setting, [
+            DB::table('about_hero')->insert(array_merge($setting, [
                 'created_at' => now(),
                 'updated_at' => now(),
             ]));

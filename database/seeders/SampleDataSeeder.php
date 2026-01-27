@@ -15,8 +15,9 @@ class SampleDataSeeder extends Seeder
     public function run(): void
     {
         // Sample Projects
-        Project::create([
-            'title' => 'Villa Oasis',
+        Project::firstOrCreate(
+            ['title' => 'Villa Oasis'],
+            [
             'description' => 'A luxurious residential villa featuring modern architecture with sustainable design elements.',
             'short_description' => 'Modern luxury villa with sustainable design',
             'category' => 'Residential',
@@ -36,8 +37,9 @@ class SampleDataSeeder extends Seeder
             'sort_order' => 1
         ]);
 
-        Project::create([
-            'title' => 'Urban Hub Jakarta',
+        Project::firstOrCreate(
+            ['title' => 'Urban Hub Jakarta'],
+            [
             'description' => 'A mixed-use development combining commercial and residential spaces in the heart of Jakarta.',
             'short_description' => 'Mixed-use urban development',
             'category' => 'Commercial',
@@ -57,8 +59,30 @@ class SampleDataSeeder extends Seeder
             'sort_order' => 2
         ]);
 
-        Project::create([
-            'title' => 'EBONY GOLF - PIK',
+        Project::firstOrCreate(
+            ['title' => 'EBONY GOLF - PIK'],
+            [
+            'description' => 'Modern house design with contemporary facade and luxurious interior spaces.',
+            'short_description' => 'Contemporary modern house',
+            'category' => 'Residential',
+            'location' => 'PIK, Jakarta',
+            'client' => 'Ebony Golf',
+            'year' => 2024,
+            'area' => 380.00,
+            'images' => [
+                'resources/images/home/facade-home-1.jpg',
+                'resources/images/home/facade-home-2.jpg',
+                'resources/images/home/facade-home-3.jpg',
+                'resources/images/home/facade-home-4.jpg'
+            ],
+            'featured_image' => 'resources/images/home/facade-home-1.jpg',
+            'is_featured' => true,
+            'is_active' => true,
+            'sort_order' => 3
+        ]);
+        Project::firstOrCreate(
+            ['title' => 'EBONY GOLF - PIK'],
+            [
             'description' => 'Modern house design with contemporary facade and luxurious interior spaces.',
             'short_description' => 'Contemporary modern house',
             'category' => 'Residential',
@@ -79,8 +103,9 @@ class SampleDataSeeder extends Seeder
         ]);
 
         // Sample Services
-        Service::create([
-            'title' => 'Architectural Design',
+        Service::firstOrCreate(
+            ['title' => 'Architectural Design'],
+            [
             'description' => 'Complete architectural design services from concept to construction documentation.',
             'short_description' => 'Full architectural design services',
             'icon' => 'fas fa-drafting-compass',
@@ -88,8 +113,9 @@ class SampleDataSeeder extends Seeder
             'sort_order' => 1
         ]);
 
-        Service::create([
-            'title' => 'Interior Design',
+        Service::firstOrCreate(
+            ['title' => 'Interior Design'],
+            [
             'description' => 'Creating beautiful and functional interior spaces that reflect your lifestyle.',
             'short_description' => 'Custom interior design solutions',
             'icon' => 'fas fa-couch',
@@ -97,8 +123,9 @@ class SampleDataSeeder extends Seeder
             'sort_order' => 2
         ]);
 
-        Service::create([
-            'title' => 'Urban Planning',
+        Service::firstOrCreate(
+            ['title' => 'Urban Planning'],
+            [
             'description' => 'Sustainable urban development and master planning for communities.',
             'short_description' => 'Sustainable urban development',
             'icon' => 'fas fa-city',
@@ -106,6 +133,7 @@ class SampleDataSeeder extends Seeder
             'sort_order' => 3
         ]);
 
+        /*
         // Sample Team Members
         TeamMember::create([
             'name' => 'Ikhwan Fathur Razi Ramdani',
@@ -169,5 +197,6 @@ class SampleDataSeeder extends Seeder
             'is_published' => true,
             'published_at' => now(),
         ]);
+        */
     }
 }

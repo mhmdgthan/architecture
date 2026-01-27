@@ -17,7 +17,7 @@ class PapanProjectSeeder extends Seeder
                 'resources/images/home/papan-1.jpg',
                 'resources/images/home/papan-2.jpg', 
                 'resources/images/home/papan-3.jpg',
-                'resources/images/home/papan-4.jpg'
+                'resources/images/home/papan-4.jpg',
             ]),
             'is_featured' => true,
             'is_active' => true

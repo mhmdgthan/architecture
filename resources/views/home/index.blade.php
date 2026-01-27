@@ -276,7 +276,6 @@
             </a>
         </div>
     </section>
-    <!-- HIDE FOR NOW -->
     {{-- <section id="section-5" class="py-30 px-6 bg-white relative"
         style="background-image: url({{ Vite::asset('resources/images/home/home-banner-11.jpg') }})"
         data-hamburger-color="white">
@@ -313,7 +312,6 @@
     </div>
     </div>
     </section> --}}
-    <!-- HIDE FOR NOW -->
     {{-- <section id="section-6" class="py-30 px-6 bg-white" data-hamburger-color="black">
 
         <div class="max-w-6xl mx-auto">
